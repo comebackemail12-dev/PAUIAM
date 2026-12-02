@@ -1,0 +1,816 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Public Madrasah profile, history, principal message, contact info, prayer times, campus coordinates, and statistics.",
+      "type": "object",
+      "properties": {
+        "nameBn": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "taglineBn": { "type": "string", "maxLength": 240 },
+        "taglineEn": { "type": "string", "maxLength": 240 },
+        "establishedYear": { "type": "string", "maxLength": 20 },
+        "historyBn": { "type": "string", "maxLength": 4000 },
+        "historyEn": { "type": "string", "maxLength": 4000 },
+        "principalNameBn": { "type": "string", "maxLength": 120 },
+        "principalNameEn": { "type": "string", "maxLength": 120 },
+        "principalMessageBn": { "type": "string", "maxLength": 2000 },
+        "principalMessageEn": { "type": "string", "maxLength": 2000 },
+        "addressBn": { "type": "string", "maxLength": 300 },
+        "addressEn": { "type": "string", "maxLength": 300 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 120 },
+        "statsStudents": { "type": "number" },
+        "statsTeachers": { "type": "number" },
+        "statsDepartments": { "type": "number" },
+        "fajrTime": { "type": "string", "maxLength": 30 },
+        "dhuhrTime": { "type": "string", "maxLength": 30 },
+        "asrTime": { "type": "string", "maxLength": 30 },
+        "maghribTime": { "type": "string", "maxLength": 30 },
+        "ishaTime": { "type": "string", "maxLength": 30 },
+        "jummahTime": { "type": "string", "maxLength": 30 },
+        "campusLat": { "type": "number" },
+        "campusLng": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameBn", "nameEn", "addressBn", "addressEn", "phone", "email", "updatedAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Official Madrasah notice board entry.",
+      "type": "object",
+      "properties": {
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "contentBn": { "type": "string", "minLength": 2, "maxLength": 3000 },
+        "contentEn": { "type": "string", "minLength": 2, "maxLength": 3000 },
+        "category": { "type": "string", "enum": ["urgent", "exam", "admission", "general"] },
+        "dateStr": { "type": "string", "maxLength": 30 },
+        "isPinned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleBn", "titleEn", "contentBn", "contentEn", "category", "dateStr", "isPinned", "createdAt", "updatedAt"]
+    },
+    "RoutineItem": {
+      "title": "RoutineItem",
+      "description": "Class schedule entry per department and day.",
+      "type": "object",
+      "properties": {
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "classNameBn": { "type": "string", "maxLength": 80 },
+        "classNameEn": { "type": "string", "maxLength": 80 },
+        "dayOfWeek": { "type": "string", "enum": ["Saturday", "Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"] },
+        "timeSlot": { "type": "string", "maxLength": 50 },
+        "subjectBn": { "type": "string", "maxLength": 120 },
+        "subjectEn": { "type": "string", "maxLength": 120 },
+        "teacherNameBn": { "type": "string", "maxLength": 120 },
+        "teacherNameEn": { "type": "string", "maxLength": 120 },
+        "room": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["department", "classNameBn", "classNameEn", "dayOfWeek", "timeSlot", "subjectBn", "subjectEn", "teacherNameBn", "teacherNameEn", "createdAt", "updatedAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Public Madrasah faculty profile without private PII.",
+      "type": "object",
+      "properties": {
+        "nameBn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameEn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "designationBn": { "type": "string", "maxLength": 120 },
+        "designationEn": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil", "Administration"] },
+        "qualificationBn": { "type": "string", "maxLength": 200 },
+        "qualificationEn": { "type": "string", "maxLength": 200 },
+        "experienceYears": { "type": "number" },
+        "bioBn": { "type": "string", "maxLength": 800 },
+        "bioEn": { "type": "string", "maxLength": 800 },
+        "photoUrl": { "type": "string", "maxLength": 300 },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameBn", "nameEn", "designationBn", "designationEn", "department", "qualificationBn", "qualificationEn", "createdAt", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Madrasah campus and event gallery record.",
+      "type": "object",
+      "properties": {
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "descriptionBn": { "type": "string", "maxLength": 500 },
+        "descriptionEn": { "type": "string", "maxLength": 500 },
+        "category": { "type": "string", "enum": ["campus", "academic", "events"] },
+        "dateStr": { "type": "string", "maxLength": 30 },
+        "imageUrl": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleBn", "titleEn", "category", "dateStr", "imageUrl", "createdAt", "updatedAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Student exam marksheet with publish gate.",
+      "type": "object",
+      "properties": {
+        "examNameBn": { "type": "string", "maxLength": 120 },
+        "examNameEn": { "type": "string", "maxLength": 120 },
+        "examYear": { "type": "string", "maxLength": 10 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "className": { "type": "string", "maxLength": 80 },
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "studentNameBn": { "type": "string", "maxLength": 120 },
+        "studentNameEn": { "type": "string", "maxLength": 120 },
+        "subjects": { "type": "array" },
+        "totalMarks": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 20 },
+        "meritPosition": { "type": "string", "maxLength": 40 },
+        "isPublished": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examNameBn", "examNameEn", "examYear", "department", "className", "rollNumber", "studentNameBn", "studentNameEn", "subjects", "totalMarks", "maxMarks", "grade", "isPublished", "createdAt", "updatedAt"]
+    },
+    "Admission": {
+      "title": "Admission",
+      "description": "Private online admission application containing guardian PII, optional photo, and admin-configured custom fields.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^ADM-[0-9]{4}-[0-9]{4}$", "maxLength": 20 },
+        "studentNameBn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "studentNameEn": { "type": "string", "maxLength": 120 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "motherName": { "type": "string", "maxLength": 120 },
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "guardianPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 300 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "previousSchool": { "type": "string", "maxLength": 160 },
+        "photoDataUrl": { "type": "string", "maxLength": 80000 },
+        "extraFields": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "notes": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "studentNameBn", "guardianPhone", "department", "status", "createdAt", "updatedAt"]
+    },
+    "AdmissionStatus": {
+      "title": "AdmissionStatus",
+      "description": "Public-safe admission status tracking summary without PII.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^ADM-[0-9]{4}-[0-9]{4}$", "maxLength": 20 },
+        "studentDisplayName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "studentDisplayName", "department", "status", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized staff/admin/guest role registry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 120 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "accountant", "exam_controller", "librarian", "teacher", "guest_viewer"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record with document vault (admin-only).",
+      "type": "object",
+      "properties": {
+        "rollNumber": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "nameBn": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "nameEn": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "className": { "type": "string", "maxLength": 80 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "guardianPhone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "monthlyFee": { "type": "number" },
+        "admissionDate": { "type": "string", "maxLength": 30 },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "admissionRef": { "type": "string", "maxLength": 40 },
+        "bloodGroup": { "type": "string", "maxLength": 10 },
+        "birthRegNo": { "type": "string", "maxLength": 40 },
+        "nidNo": { "type": "string", "maxLength": 40 },
+        "prevMarksheetRef": { "type": "string", "maxLength": 120 },
+        "medicalNotes": { "type": "string", "maxLength": 300 },
+        "emergencyPhone": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rollNumber", "nameBn", "department", "className", "fatherName", "guardianPhone", "monthlyFee", "status", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily class attendance sheet (admin-only).",
+      "type": "object",
+      "properties": {
+        "dateStr": { "type": "string", "maxLength": 20 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "className": { "type": "string", "maxLength": 80 },
+        "records": { "type": "array" },
+        "presentCount": { "type": "number" },
+        "absentCount": { "type": "number" },
+        "leaveCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateStr", "department", "className", "records", "presentCount", "absentCount", "leaveCount", "createdAt", "updatedAt"]
+    },
+    "FeePayment": {
+      "title": "FeePayment",
+      "description": "Student monthly tuition fee record (admin-only).",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentNameBn": { "type": "string", "maxLength": 120 },
+        "rollNumber": { "type": "string", "maxLength": 30 },
+        "className": { "type": "string", "maxLength": 80 },
+        "monthYear": { "type": "string", "maxLength": 80 },
+        "billingCycle": { "type": "string", "enum": ["monthly", "half_yearly", "yearly"] },
+        "monthsCovered": { "type": "number" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["paid", "due"] },
+        "paidDate": { "type": "string", "maxLength": 30 },
+        "receiptNo": { "type": "string", "maxLength": 40 },
+        "remarks": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentNameBn", "rollNumber", "className", "monthYear", "amount", "status", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Madrasah income, expense, and donation ledger entry (admin-only).",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["income", "expense", "donation"] },
+        "category": { "type": "string", "maxLength": 60 },
+        "fundType": { "type": "string", "enum": ["general", "lillah", "zakat", "fitra", "construction"] },
+        "titleBn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "amount": { "type": "number" },
+        "dateStr": { "type": "string", "maxLength": 30 },
+        "donorOrPayee": { "type": "string", "maxLength": 120 },
+        "referenceId": { "type": "string", "maxLength": 60 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "category", "titleBn", "amount", "dateStr", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Public contact inquiry submitted to Madrasah office.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "senderPhone": { "type": "string", "minLength": 6, "maxLength": 30 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["unread", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderName", "senderPhone", "subject", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdmitCard": {
+      "title": "AdmitCard",
+      "description": "Official exam admit card issued for a student.",
+      "type": "object",
+      "properties": {
+        "examNameBn": { "type": "string", "maxLength": 140 },
+        "examNameEn": { "type": "string", "maxLength": 140 },
+        "examYear": { "type": "string", "maxLength": 10 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "className": { "type": "string", "maxLength": 80 },
+        "rollNumber": { "type": "string", "maxLength": 30 },
+        "registrationNo": { "type": "string", "maxLength": 40 },
+        "studentNameBn": { "type": "string", "maxLength": 120 },
+        "studentNameEn": { "type": "string", "maxLength": 120 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "centerNameBn": { "type": "string", "maxLength": 160 },
+        "centerNameEn": { "type": "string", "maxLength": 160 },
+        "roomNumber": { "type": "string", "maxLength": 30 },
+        "seatNumber": { "type": "string", "maxLength": 30 },
+        "examStartDate": { "type": "string", "maxLength": 30 },
+        "isIssued": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examNameBn", "examNameEn", "examYear", "department", "className", "rollNumber", "studentNameBn", "fatherName", "isIssued", "createdAt", "updatedAt"]
+    },
+    "PaymentSubmission": {
+      "title": "PaymentSubmission",
+      "description": "Mobile banking fee payment submission awaiting admin verification.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^PAY-[0-9]{4}-[0-9]{4}$", "maxLength": 20 },
+        "studentRoll": { "type": "string", "maxLength": 30 },
+        "studentNameBn": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "monthYear": { "type": "string", "maxLength": 80 },
+        "billingCycle": { "type": "string", "enum": ["monthly", "half_yearly", "yearly"] },
+        "monthsCovered": { "type": "number" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["bkash", "nagad", "rocket"] },
+        "senderPhone": { "type": "string", "maxLength": 30 },
+        "trxId": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "studentRoll", "studentNameBn", "department", "monthYear", "amount", "method", "senderPhone", "trxId", "status", "createdAt", "updatedAt"]
+    },
+    "PaymentStatus": {
+      "title": "PaymentStatus",
+      "description": "Public-safe payment verification tracking summary without PII.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^PAY-[0-9]{4}-[0-9]{4}$", "maxLength": 20 },
+        "studentRoll": { "type": "string", "maxLength": 30 },
+        "monthYear": { "type": "string", "maxLength": 80 },
+        "billingCycle": { "type": "string", "enum": ["monthly", "half_yearly", "yearly"] },
+        "monthsCovered": { "type": "number" },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "studentRoll", "monthYear", "amount", "status", "updatedAt"]
+    },
+    "LibraryBook": {
+      "title": "LibraryBook",
+      "description": "Madrasah central library book catalog entry.",
+      "type": "object",
+      "properties": {
+        "titleBn": { "type": "string", "maxLength": 160 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "authorBn": { "type": "string", "maxLength": 120 },
+        "authorEn": { "type": "string", "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Quran & Tafsir", "Hadith", "Fiqh", "Arabic", "General"] },
+        "shelfCode": { "type": "string", "maxLength": 30 },
+        "totalCopies": { "type": "number" },
+        "availableCopies": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleBn", "authorBn", "category", "shelfCode", "totalCopies", "availableCopies", "createdAt", "updatedAt"]
+    },
+    "LibraryLoan": {
+      "title": "LibraryLoan",
+      "description": "Book issue and return record (admin-only).",
+      "type": "object",
+      "properties": {
+        "bookId": { "type": "string", "maxLength": 128 },
+        "bookTitleBn": { "type": "string", "maxLength": 160 },
+        "borrowerName": { "type": "string", "maxLength": 120 },
+        "borrowerRoll": { "type": "string", "maxLength": 30 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "issueDate": { "type": "string", "maxLength": 20 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "returnDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["issued", "returned"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookId", "bookTitleBn", "borrowerName", "borrowerRoll", "department", "issueDate", "dueDate", "status", "createdAt", "updatedAt"]
+    },
+    "StaffPayroll": {
+      "title": "StaffPayroll",
+      "description": "Monthly faculty and staff salary record (admin-only).",
+      "type": "object",
+      "properties": {
+        "staffNameBn": { "type": "string", "maxLength": 120 },
+        "designationBn": { "type": "string", "maxLength": 120 },
+        "monthYear": { "type": "string", "maxLength": 30 },
+        "baseSalary": { "type": "number" },
+        "allowance": { "type": "number" },
+        "deduction": { "type": "number" },
+        "netSalary": { "type": "number" },
+        "status": { "type": "string", "enum": ["paid", "pending"] },
+        "paidDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffNameBn", "designationBn", "monthYear", "baseSalary", "netSalary", "status", "createdAt", "updatedAt"]
+    },
+    "StaffLeave": {
+      "title": "StaffLeave",
+      "description": "Faculty and staff leave request record (admin-only).",
+      "type": "object",
+      "properties": {
+        "staffNameBn": { "type": "string", "maxLength": 120 },
+        "designationBn": { "type": "string", "maxLength": 120 },
+        "leaveType": { "type": "string", "enum": ["casual", "medical", "earned"] },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "daysCount": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffNameBn", "designationBn", "leaveType", "startDate", "endDate", "daysCount", "status", "createdAt", "updatedAt"]
+    },
+    "StudentSummary": {
+      "title": "StudentSummary",
+      "description": "PII-free student academic & fee status summary for guardian/student portal lookup.",
+      "type": "object",
+      "properties": {
+        "rollNumber": { "type": "string", "maxLength": 30 },
+        "studentNameBn": { "type": "string", "maxLength": 120 },
+        "studentNameEn": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "className": { "type": "string", "maxLength": 80 },
+        "attendancePercent": { "type": "number" },
+        "lastPaidMonth": { "type": "string", "maxLength": 30 },
+        "feeStatus": { "type": "string", "enum": ["paid", "due"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["rollNumber", "studentNameBn", "department", "className", "feeStatus", "updatedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Alumni record and issued testimonial / character / TC / attestation certificate (admin-managed).",
+      "type": "object",
+      "properties": {
+        "verificationCode": { "type": "string", "pattern": "^CERT-[0-9]{4}-[0-9]{4}$", "maxLength": 20 },
+        "certificateType": { "type": "string", "enum": ["testimonial", "character", "tc", "attestation"] },
+        "studentNameBn": { "type": "string", "maxLength": 120 },
+        "studentNameEn": { "type": "string", "maxLength": 120 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "passingYear": { "type": "string", "maxLength": 12 },
+        "rollNumber": { "type": "string", "maxLength": 30 },
+        "gradeOrGpa": { "type": "string", "maxLength": 40 },
+        "issueDate": { "type": "string", "maxLength": 20 },
+        "remarks": { "type": "string", "maxLength": 400 },
+        "isValid": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["verificationCode", "certificateType", "studentNameBn", "fatherName", "department", "passingYear", "issueDate", "isValid", "createdAt", "updatedAt"]
+    },
+    "CertificateStatus": {
+      "title": "CertificateStatus",
+      "description": "Public QR verification summary for issued certificates without private PII.",
+      "type": "object",
+      "properties": {
+        "verificationCode": { "type": "string", "pattern": "^CERT-[0-9]{4}-[0-9]{4}$", "maxLength": 20 },
+        "certificateType": { "type": "string", "enum": ["testimonial", "character", "tc", "attestation"] },
+        "studentNameBn": { "type": "string", "maxLength": 120 },
+        "studentNameEn": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "passingYear": { "type": "string", "maxLength": 12 },
+        "gradeOrGpa": { "type": "string", "maxLength": 40 },
+        "issueDate": { "type": "string", "maxLength": 20 },
+        "isValid": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["verificationCode", "certificateType", "studentNameBn", "department", "passingYear", "issueDate", "isValid", "updatedAt"]
+    },
+    "ExamSeatPlan": {
+      "title": "ExamSeatPlan",
+      "description": "Exam hall room and roll range seat allocation.",
+      "type": "object",
+      "properties": {
+        "examNameBn": { "type": "string", "maxLength": 140 },
+        "examYear": { "type": "string", "maxLength": 10 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "roomNumber": { "type": "string", "maxLength": 30 },
+        "buildingName": { "type": "string", "maxLength": 120 },
+        "rollFrom": { "type": "string", "maxLength": 30 },
+        "rollTo": { "type": "string", "maxLength": 30 },
+        "capacity": { "type": "number" },
+        "invigilatorName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examNameBn", "examYear", "department", "roomNumber", "rollFrom", "rollTo", "capacity", "createdAt", "updatedAt"]
+    },
+    "ClassTest": {
+      "title": "ClassTest",
+      "description": "Weekly class test & continuous evaluation score record.",
+      "type": "object",
+      "properties": {
+        "testTitleBn": { "type": "string", "maxLength": 140 },
+        "testDate": { "type": "string", "maxLength": 20 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "className": { "type": "string", "maxLength": 80 },
+        "subjectBn": { "type": "string", "maxLength": 120 },
+        "rollNumber": { "type": "string", "maxLength": 30 },
+        "studentNameBn": { "type": "string", "maxLength": 120 },
+        "marksObtained": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "remarks": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testTitleBn", "testDate", "department", "className", "subjectBn", "rollNumber", "studentNameBn", "marksObtained", "maxMarks", "createdAt", "updatedAt"]
+    },
+    "AcademicResource": {
+      "title": "AcademicResource",
+      "description": "Syllabus, academic calendar, Kamil thesis archive, study notes, and recorded video dars.",
+      "type": "object",
+      "properties": {
+        "resourceType": { "type": "string", "enum": ["syllabus", "calendar", "thesis", "note", "video"] },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil", "All"] },
+        "titleBn": { "type": "string", "maxLength": 180 },
+        "titleEn": { "type": "string", "maxLength": 180 },
+        "descriptionBn": { "type": "string", "maxLength": 1000 },
+        "descriptionEn": { "type": "string", "maxLength": 1000 },
+        "authorOrTeacher": { "type": "string", "maxLength": 120 },
+        "dateOrSession": { "type": "string", "maxLength": 40 },
+        "fileOrVideoUrl": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resourceType", "department", "titleBn", "dateOrSession", "createdAt", "updatedAt"]
+    },
+    "SubjectAttendance": {
+      "title": "SubjectAttendance",
+      "description": "Period & subject-wise attendance log (admin-only).",
+      "type": "object",
+      "properties": {
+        "dateStr": { "type": "string", "maxLength": 20 },
+        "department": { "type": "string", "enum": ["Ebtedayee", "Dakhil", "Alim", "Fazil", "Kamil"] },
+        "className": { "type": "string", "maxLength": 80 },
+        "subjectBn": { "type": "string", "maxLength": 120 },
+        "teacherNameBn": { "type": "string", "maxLength": 120 },
+        "periodLabel": { "type": "string", "maxLength": 40 },
+        "records": { "type": "array" },
+        "presentCount": { "type": "number" },
+        "absentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateStr", "department", "className", "subjectBn", "records", "presentCount", "absentCount", "createdAt", "updatedAt"]
+    },
+    "StaffAttendance": {
+      "title": "StaffAttendance",
+      "description": "Daily teacher & staff digital attendance log (admin-only).",
+      "type": "object",
+      "properties": {
+        "dateStr": { "type": "string", "maxLength": 20 },
+        "records": { "type": "array" },
+        "presentCount": { "type": "number" },
+        "lateCount": { "type": "number" },
+        "absentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateStr", "records", "presentCount", "lateCount", "absentCount", "createdAt", "updatedAt"]
+    },
+    "PublicDonation": {
+      "title": "PublicDonation",
+      "description": "Online Zakat, Lillah, Sadaqah, or General Donation submission.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^DON-[0-9]{4}-[0-9]{4}$", "maxLength": 20 },
+        "donorName": { "type": "string", "maxLength": 120 },
+        "donorPhone": { "type": "string", "maxLength": 30 },
+        "fundType": { "type": "string", "enum": ["general", "lillah", "zakat", "fitra", "construction"] },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["bkash", "nagad", "rocket"] },
+        "trxId": { "type": "string", "maxLength": 40 },
+        "duaNote": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "donorName", "donorPhone", "fundType", "amount", "method", "trxId", "status", "createdAt", "updatedAt"]
+    },
+    "DonationStatus": {
+      "title": "DonationStatus",
+      "description": "Public-safe donation verification lookup without phone PII.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "pattern": "^DON-[0-9]{4}-[0-9]{4}$", "maxLength": 20 },
+        "donorName": { "type": "string", "maxLength": 120 },
+        "fundType": { "type": "string", "enum": ["general", "lillah", "zakat", "fitra", "construction"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "donorName", "fundType", "amount", "status", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Stationery, textbooks, and uniform store inventory (admin-only).",
+      "type": "object",
+      "properties": {
+        "itemNameBn": { "type": "string", "maxLength": 160 },
+        "itemNameEn": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["book", "uniform", "stationery"] },
+        "unitPrice": { "type": "number" },
+        "stockQty": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemNameBn", "category", "unitPrice", "stockQty", "createdAt", "updatedAt"]
+    },
+    "InventorySale": {
+      "title": "InventorySale",
+      "description": "Store item sale record (admin-only).",
+      "type": "object",
+      "properties": {
+        "itemId": { "type": "string", "maxLength": 128 },
+        "itemNameBn": { "type": "string", "maxLength": 160 },
+        "buyerName": { "type": "string", "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "saleDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["itemId", "itemNameBn", "buyerName", "quantity", "totalAmount", "saleDate", "createdAt", "updatedAt"]
+    },
+    "AssetItem": {
+      "title": "AssetItem",
+      "description": "Fixed assets & furniture registry (admin-only).",
+      "type": "object",
+      "properties": {
+        "assetCode": { "type": "string", "maxLength": 40 },
+        "nameBn": { "type": "string", "maxLength": 160 },
+        "nameEn": { "type": "string", "maxLength": 160 },
+        "category": { "type": "string", "enum": ["it", "furniture", "audio", "building", "other"] },
+        "locationRoom": { "type": "string", "maxLength": 80 },
+        "quantity": { "type": "number" },
+        "condition": { "type": "string", "enum": ["good", "needs_repair", "damaged"] },
+        "purchaseDate": { "type": "string", "maxLength": 20 },
+        "estimatedValue": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["assetCode", "nameBn", "category", "locationRoom", "quantity", "condition", "createdAt", "updatedAt"]
+    },
+    "MadrasahEvent": {
+      "title": "MadrasahEvent",
+      "description": "Public Madrasah event, Waz Mahfil, seminar, or competition.",
+      "type": "object",
+      "properties": {
+        "titleBn": { "type": "string", "maxLength": 180 },
+        "titleEn": { "type": "string", "maxLength": 180 },
+        "eventType": { "type": "string", "enum": ["mahfil", "seminar", "competition", "ceremony"] },
+        "eventDate": { "type": "string", "maxLength": 20 },
+        "timeStr": { "type": "string", "maxLength": 40 },
+        "venueBn": { "type": "string", "maxLength": 160 },
+        "venueEn": { "type": "string", "maxLength": 160 },
+        "chiefGuestBn": { "type": "string", "maxLength": 160 },
+        "descriptionBn": { "type": "string", "maxLength": 1000 },
+        "descriptionEn": { "type": "string", "maxLength": 1000 },
+        "registrationOpen": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleBn", "eventType", "eventDate", "venueBn", "registrationOpen", "createdAt", "updatedAt"]
+    },
+    "EventRegistration": {
+      "title": "EventRegistration",
+      "description": "Public participant registration for Madrasah events/competitions (contains phone PII).",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventTitleBn": { "type": "string", "maxLength": 180 },
+        "participantName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "departmentOrAddress": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventId", "eventTitleBn", "participantName", "phone", "createdAt", "updatedAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "SMS/WhatsApp notification log (admin-only).",
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string", "enum": ["whatsapp", "sms"] },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientPhone": { "type": "string", "maxLength": 30 },
+        "templateType": { "type": "string", "enum": ["fee_due", "result", "absence", "custom"] },
+        "messageBody": { "type": "string", "maxLength": 1000 },
+        "sentDateStr": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channel", "recipientName", "recipientPhone", "templateType", "messageBody", "sentDateStr", "createdAt", "updatedAt"]
+    },
+    "FeedbackMessage": {
+      "title": "FeedbackMessage",
+      "description": "Anonymous or named suggestion / complaint inbox submission.",
+      "type": "object",
+      "properties": {
+        "isAnonymous": { "type": "boolean" },
+        "senderName": { "type": "string", "maxLength": 120 },
+        "contactInfo": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "enum": ["academic", "facility", "discipline", "suggestion"] },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["new", "reviewed", "resolved"] },
+        "adminReply": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["isAnonymous", "category", "message", "status", "createdAt", "updatedAt"]
+    },
+    "AdmissionFormConfig": {
+      "title": "AdmissionFormConfig",
+      "description": "Admin-customizable admission form structure, photo requirements, field visibility, and required documents checklist.",
+      "type": "object",
+      "properties": {
+        "formTitleBn": { "type": "string", "maxLength": 180 },
+        "formTitleEn": { "type": "string", "maxLength": 180 },
+        "instructionsBn": { "type": "string", "maxLength": 800 },
+        "instructionsEn": { "type": "string", "maxLength": 800 },
+        "requirePhoto": { "type": "boolean" },
+        "photoRequired": { "type": "boolean" },
+        "photoLabelBn": { "type": "string", "maxLength": 120 },
+        "photoLabelEn": { "type": "string", "maxLength": 120 },
+        "fields": { "type": "array" },
+        "requiredDocumentsBn": { "type": "array" },
+        "requiredDocumentsEn": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["formTitleBn", "formTitleEn", "requirePhoto", "photoRequired", "photoLabelBn", "photoLabelEn", "fields", "requiredDocumentsBn", "requiredDocumentsEn", "updatedAt"]
+    },
+    "FeeConfig": {
+      "title": "FeeConfig",
+      "description": "Admin-configurable student fee billing schedule (monthly / 6-month / 12-month), department rates, discounts, and mobile wallet numbers.",
+      "type": "object",
+      "properties": {
+        "billingCycle": { "type": "string", "enum": ["monthly", "half_yearly", "yearly"] },
+        "allowStudentCycleChoice": { "type": "boolean" },
+        "halfYearlyDiscountPercent": { "type": "number" },
+        "yearlyDiscountPercent": { "type": "number" },
+        "departmentFees": { "type": "object" },
+        "bkashNumber": { "type": "string", "maxLength": 30 },
+        "nagadNumber": { "type": "string", "maxLength": 30 },
+        "rocketNumber": { "type": "string", "maxLength": 30 },
+        "paymentInstructionsBn": { "type": "string", "maxLength": 500 },
+        "paymentInstructionsEn": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["billingCycle", "allowStudentCycleChoice", "departmentFees", "bkashNumber", "nagadNumber", "rocketNumber", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/siteSettings/{settingId}": { "schema": { "$ref": "#/entities/SiteSettings" }, "description": "Madrasah profile and institutional settings" },
+    "/notices/{noticeId}": { "schema": { "$ref": "#/entities/Notice" }, "description": "Official notices and announcements" },
+    "/routines/{routineId}": { "schema": { "$ref": "#/entities/RoutineItem" }, "description": "Class routines by department" },
+    "/teachers/{teacherId}": { "schema": { "$ref": "#/entities/Teacher" }, "description": "Faculty directory" },
+    "/gallery/{itemId}": { "schema": { "$ref": "#/entities/GalleryItem" }, "description": "Campus and event photo gallery" },
+    "/results/{resultId}": { "schema": { "$ref": "#/entities/ExamResult" }, "description": "Exam results" },
+    "/admissions/{admissionId}": { "schema": { "$ref": "#/entities/Admission" }, "description": "Private admission applications" },
+    "/admissionStatuses/{trackingCode}": { "schema": { "$ref": "#/entities/AdmissionStatus" }, "description": "Public-safe admission tracking status lookup" },
+    "/admins/{adminId}": { "schema": { "$ref": "#/entities/AdminUser" }, "description": "Authorized admin & staff RBAC registry" },
+    "/students/{studentId}": { "schema": { "$ref": "#/entities/Student" }, "description": "Enrolled student directory & vault (admin-only)" },
+    "/attendance/{attendanceId}": { "schema": { "$ref": "#/entities/AttendanceRecord" }, "description": "Daily attendance records (admin-only)" },
+    "/fees/{feeId}": { "schema": { "$ref": "#/entities/FeePayment" }, "description": "Student fee payments (admin-only)" },
+    "/transactions/{transactionId}": { "schema": { "$ref": "#/entities/Transaction" }, "description": "Financial ledger (admin-only)" },
+    "/contactMessages/{messageId}": { "schema": { "$ref": "#/entities/ContactMessage" }, "description": "Contact messages" },
+    "/admitCards/{cardId}": { "schema": { "$ref": "#/entities/AdmitCard" }, "description": "Issued exam admit cards" },
+    "/paymentSubmissions/{submissionId}": { "schema": { "$ref": "#/entities/PaymentSubmission" }, "description": "Mobile banking fee submissions" },
+    "/paymentStatuses/{trackingCode}": { "schema": { "$ref": "#/entities/PaymentStatus" }, "description": "Public-safe payment verification status" },
+    "/libraryBooks/{bookId}": { "schema": { "$ref": "#/entities/LibraryBook" }, "description": "Library book catalog" },
+    "/libraryLoans/{loanId}": { "schema": { "$ref": "#/entities/LibraryLoan" }, "description": "Library loans (admin-only)" },
+    "/staffPayrolls/{payrollId}": { "schema": { "$ref": "#/entities/StaffPayroll" }, "description": "Staff salary sheet records (admin-only)" },
+    "/staffLeaves/{leaveId}": { "schema": { "$ref": "#/entities/StaffLeave" }, "description": "Staff leave records (admin-only)" },
+    "/studentSummaries/{summaryId}": { "schema": { "$ref": "#/entities/StudentSummary" }, "description": "PII-free student attendance & fee summary" },
+    "/certificates/{certId}": { "schema": { "$ref": "#/entities/Certificate" }, "description": "Alumni & issued certificates (admin-only)" },
+    "/certificateStatuses/{verificationCode}": { "schema": { "$ref": "#/entities/CertificateStatus" }, "description": "Public QR verification status for certificates" },
+    "/examSeatPlans/{planId}": { "schema": { "$ref": "#/entities/ExamSeatPlan" }, "description": "Exam room seat plans" },
+    "/classTests/{testId}": { "schema": { "$ref": "#/entities/ClassTest" }, "description": "Weekly class test marks" },
+    "/academicResources/{resId}": { "schema": { "$ref": "#/entities/AcademicResource" }, "description": "Syllabus, calendar, Kamil theses, lecture notes & video dars" },
+    "/subjectAttendance/{attId}": { "schema": { "$ref": "#/entities/SubjectAttendance" }, "description": "Subject/period-wise attendance (admin-only)" },
+    "/staffAttendance/{attId}": { "schema": { "$ref": "#/entities/StaffAttendance" }, "description": "Daily teacher/staff attendance (admin-only)" },
+    "/publicDonations/{donationId}": { "schema": { "$ref": "#/entities/PublicDonation" }, "description": "Public online donation submissions" },
+    "/donationStatuses/{trackingCode}": { "schema": { "$ref": "#/entities/DonationStatus" }, "description": "Public-safe donation verification lookup" },
+    "/inventoryItems/{itemId}": { "schema": { "$ref": "#/entities/InventoryItem" }, "description": "Madrasah store inventory (admin-only)" },
+    "/inventorySales/{saleId}": { "schema": { "$ref": "#/entities/InventorySale" }, "description": "Madrasah store sales (admin-only)" },
+    "/assets/{assetId}": { "schema": { "$ref": "#/entities/AssetItem" }, "description": "Assets & furniture registry (admin-only)" },
+    "/madrasahEvents/{eventId}": { "schema": { "$ref": "#/entities/MadrasahEvent" }, "description": "Events & Waz Mahfil schedule" },
+    "/eventRegistrations/{regId}": { "schema": { "$ref": "#/entities/EventRegistration" }, "description": "Event participant registrations" },
+    "/notificationLogs/{logId}": { "schema": { "$ref": "#/entities/NotificationLog" }, "description": "SMS/WhatsApp gateway log (admin-only)" },
+    "/feedbacks/{feedbackId}": { "schema": { "$ref": "#/entities/FeedbackMessage" }, "description": "Complaint & suggestion box" },
+    "/formConfigs/{configId}": { "schema": { "$ref": "#/entities/AdmissionFormConfig" }, "description": "Admin-configurable dynamic form definitions" },
+    "/feeConfigs/{configId}": { "schema": { "$ref": "#/entities/FeeConfig" }, "description": "Admin-configurable tuition billing cycle and fee schedule" }
+  }
+}

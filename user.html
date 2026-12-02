@@ -1,0 +1,2186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আল-নূর কামিল মাদ্রাসা | Al-Noor Kamil Madrasah Portal</title>
+  <meta name="description" content="আল-নূর কামিল (স্নাতকোত্তর) মাদ্রাসা — ইবতেদায়ী, দাখিল, আলিম, ফাযিল ও কামিল পর্যায়ের অফিসিয়াল শিক্ষার্থী, ভর্তি, বেতন ও ফলাফল পোর্টাল।" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #FBF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F3EFE6;
+      --bg-muted: #EAE3D5;
+      --ink-primary: #1C1917;
+      --ink-secondary: #57534E;
+      --ink-muted: #78716C;
+      --emerald-900: #14532D;
+      --emerald-800: #166534;
+      --emerald-50: #F0FDF4;
+      --bronze-800: #92400E;
+      --bronze-50: #FFFBEB;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --border: #E7E0D3;
+      --border-strong: #D6CEBE;
+      --font-sans: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Noto Serif Bengali', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Bar Contract: 3 zones separated cleanly */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 249, 245, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      height: 64px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--emerald-900);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      padding: 6px 2px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .nav-link:hover { color: var(--emerald-900); }
+    .nav-link.active {
+      color: var(--emerald-900);
+      font-weight: 600;
+      border-bottom-color: var(--emerald-900);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 12px 20px 16px;
+    }
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .mobile-drawer-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .mobile-drawer-btn.active {
+      background: var(--emerald-900);
+      color: #FFFFFF;
+      border-color: var(--emerald-900);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      min-height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--emerald-900); color: #FFFFFF; }
+    .btn-primary:hover:not(:disabled) { background: var(--emerald-800); }
+    .btn-secondary { background: var(--bg-surface); color: var(--ink-primary); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-subtle); }
+    .btn-bronze { background: var(--bronze-800); color: #FFFFFF; }
+    .btn-bronze:hover:not(:disabled) { background: #78350F; }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.85rem; }
+
+    /* Operational Utility Strip below Top Bar */
+    .utility-ribbon {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+    .utility-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .utility-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-muted);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 5px 12px;
+      border-radius: 4px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .segmented button.active {
+      background: var(--bg-surface);
+      color: var(--emerald-900);
+    }
+
+    /* Typography & Layout */
+    main { padding: 32px 0 64px; min-height: 75vh; }
+    .section { display: none; }
+    .section.active { display: block; }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      color: var(--ink-primary);
+      text-wrap: balance;
+    }
+    .section-kicker {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--bronze-800);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      line-height: 1.28;
+      margin-bottom: 8px;
+    }
+    .section-lead {
+      color: var(--ink-secondary);
+      max-width: 70ch;
+      margin: 0 0 24px;
+    }
+
+    /* Cards & Grids */
+    .surface-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .grid-split { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+
+    /* Hero */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .hero-copy {
+      padding: 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero-headline {
+      font-size: clamp(1.9rem, 3.4vw, 2.85rem);
+      line-height: 1.22;
+      margin: 8px 0 14px;
+    }
+    .hero-media {
+      position: relative;
+      min-height: 320px;
+      background: var(--bg-subtle);
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .kpi-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 0.85rem; color: var(--ink-muted); }
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--emerald-900);
+      margin-top: 4px;
+    }
+
+    /* Meta rows (zero-pill discipline) */
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .hairline-list > * {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hairline-list > *:last-child { border-bottom: none; padding-bottom: 0; }
+    .hairline-list > *:first-child { padding-top: 0; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald-900);
+      box-shadow: 0 0 0 3px rgba(20, 83, 45, 0.12);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-surface); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--bg-subtle); font-weight: 600; color: var(--ink-primary); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Subtabs & Filter bars */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-btn.active {
+      background: var(--emerald-900);
+      color: #FFFFFF;
+      border-color: var(--emerald-900);
+    }
+
+    /* Alerts & Receipts */
+    .notice-box {
+      padding: 14px 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+    .notice-box.success { background: var(--emerald-50); border-color: #86EFAC; color: #14532D; }
+    .notice-box.error { background: var(--danger-bg); border-color: #FCA5A5; color: var(--danger); }
+    .notice-box.bronze { background: var(--bronze-50); border-color: #FCD34D; color: #78350F; }
+
+    .cycle-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .cycle-card {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      background: var(--bg-canvas);
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .cycle-card.active {
+      border-color: var(--emerald-900);
+      background: var(--emerald-50);
+    }
+    .cycle-card:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .photo-preview {
+      width: 108px;
+      height: 128px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #EAE3D5 0%, #F3EFE6 100%);
+      color: var(--emerald-900);
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      max-width: 380px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--ink-primary);
+      color: #FFFFFF;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.16);
+      display: none;
+    }
+    .toast.show { display: block; }
+    .toast.error { background: var(--danger); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-surface);
+      padding: 36px 0;
+      color: var(--ink-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Print sheet */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF; }
+      .surface-card { border: 1px solid #999; }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .grid-split, .grid-2, .grid-3, .grid-4, .kpi-strip, .form-grid, .cycle-options {
+        grid-template-columns: 1fr;
+      }
+      .hero-copy { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand-mark" id="brand-wordmark">আল-নূর কামিল মাদ্রাসা</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button class="nav-link active" data-tab="home" data-bn="হোম" data-en="Home">হোম</button>
+        <button class="nav-link" data-tab="fees" data-bn="বেতন প্রদান" data-en="Tuition Fee">বেতন প্রদান</button>
+        <button class="nav-link" data-tab="admission" data-bn="অনলাইন ভর্তি" data-en="Admission">অনলাইন ভর্তি</button>
+        <button class="nav-link" data-tab="academic" data-bn="ফলাফল ও অ্যাডমিট" data-en="Results &amp; Admit">ফলাফল ও অ্যাডমিট</button>
+        <button class="nav-link" data-tab="notices" data-bn="নোটিশ ও রুটিন" data-en="Notices &amp; Routine">নোটিশ ও রুটিন</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="btn btn-primary btn-sm" id="header-primary-cta" data-bn="বেতন দিন" data-en="Pay Fee">বেতন দিন</button>
+        <button class="mobile-menu-btn" id="mobile-menu-toggle" type="button" aria-expanded="false">মেনু</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <div class="mobile-drawer-list">
+        <button class="mobile-drawer-btn active" data-tab="home" data-bn="হোম" data-en="Home">হোম</button>
+        <button class="mobile-drawer-btn" data-tab="fees" data-bn="বেতন প্রদান" data-en="Tuition Fee">বেতন প্রদান</button>
+        <button class="mobile-drawer-btn" data-tab="admission" data-bn="অনলাইন ভর্তি" data-en="Admission">অনলাইন ভর্তি</button>
+        <button class="mobile-drawer-btn" data-tab="academic" data-bn="ফলাফল ও অ্যাডমিট" data-en="Results &amp; Admit">ফলাফল ও অ্যাডমিট</button>
+        <button class="mobile-drawer-btn" data-tab="notices" data-bn="নোটিশ ও রুটিন" data-en="Notices &amp; Routine">নোটিশ ও রুটিন</button>
+        <button class="mobile-drawer-btn" data-tab="campus" data-bn="শিক্ষক, দান ও যোগাযোগ" data-en="Faculty &amp; Contact">শিক্ষক, দান ও যোগাযোগ</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="utility-ribbon no-print">
+    <div class="container utility-inner">
+      <div id="utility-tagline">ইবতেদায়ী · দাখিল · আলিম · ফাযিল · কামিল (স্নাতকোত্তর)</div>
+      <div class="utility-controls">
+        <button class="btn btn-secondary btn-sm" data-jump="campus" data-bn="শিক্ষক, দান ও যোগাযোগ" data-en="Faculty, Donation &amp; Contact">শিক্ষক, দান ও যোগাযোগ</button>
+        <a href="/admin.html" class="btn btn-secondary btn-sm" data-bn="অ্যাডমিন প্যানেল" data-en="Admin Panel">অ্যাডমিন প্যানেল</a>
+        <div class="segmented" role="group" aria-label="Language Switcher">
+          <button type="button" id="lang-bn" class="active">বাংলা</button>
+          <button type="button" id="lang-en">English</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. HOME SECTION -->
+    <section id="tab-home" class="section active">
+      <div class="hero-card">
+        <div class="grid-split">
+          <div class="hero-copy">
+            <div class="section-kicker" id="hero-kicker">স্থাপিত ১৯৯৮ · বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড ও ইসলামি আরবি বিশ্ববিদ্যালয় অধিভুক্ত</div>
+            <h1 class="hero-headline" id="hero-title">আল-নূর কামিল (স্নাতকোত্তর) মাদ্রাসা</h1>
+            <p id="hero-subtitle" style="color: var(--ink-secondary); margin: 0;">ইসলামি ও আধুনিক সমন্বিত শিক্ষার একটি নির্ভরযোগ্য উচ্চতর দ্বীনি শিক্ষা প্রতিষ্ঠান।</p>
+            <div class="hero-cta-row">
+              <button class="btn btn-primary" data-jump="fees" data-bn="অনলাইন বেতন প্রদান" data-en="Pay Tuition Fee">অনলাইন বেতন প্রদান</button>
+              <button class="btn btn-secondary" data-jump="admission" data-bn="ভর্তি আবেদন" data-en="Apply for Admission">ভর্তি আবেদন</button>
+              <button class="btn btn-secondary" data-jump="academic" data-bn="ফলাফল ও অ্যাডমিট কার্ড" data-en="Results &amp; Admit Card">ফলাফল ও অ্যাডমিট কার্ড</button>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="/src/assets/images/madrasah_campus_hero_1796156947555.jpg" alt="Madrasah Campus" referrerpolicy="no-referrer" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none;">আল-নূর কামিল মাদ্রাসা ক্যাম্পাস</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-item">
+          <div class="kpi-label" data-bn="অধ্যয়নরত শিক্ষার্থী" data-en="Active Students">অধ্যয়নরত শিক্ষার্থী</div>
+          <div class="kpi-value tabular-nums" id="stat-students">1250</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label" data-bn="অভিজ্ঞ শিক্ষকমণ্ডলী" data-en="Qualified Teachers">অভিজ্ঞ শিক্ষকমণ্ডলী</div>
+          <div class="kpi-value tabular-nums" id="stat-teachers">45</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label" data-bn="শিক্ষা স্তর / বিভাগ" data-en="Academic Levels">শিক্ষা স্তর / বিভাগ</div>
+          <div class="kpi-value tabular-nums" id="stat-departments">5</div>
+        </div>
+        <div class="kpi-item">
+          <div class="kpi-label" data-bn="সক্রিয় বেতন চক্র" data-en="Active Billing Cycle">সক্রিয় বেতন চক্র</div>
+          <div class="kpi-value" id="stat-billing-cycle" style="font-size:1.15rem; font-family:var(--font-sans);">মাসিক (১ মাস)</div>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 24px;">
+        <div class="surface-card">
+          <div class="section-kicker" data-bn="অধ্যক্ষের বাণী" data-en="Principal's Message">অধ্যক্ষের বাণী</div>
+          <div style="display:flex; gap:18px; align-items:flex-start; margin-top:12px;">
+            <img src="/src/assets/images/madrasah_principal_portrait_1796156950098.jpg" alt="Principal" referrerpolicy="no-referrer" style="width:92px; height:108px; object-fit:cover; border-radius:8px; flex-shrink:0;" onerror="this.style.display='none';" />
+            <div>
+              <h3 id="principal-name" style="margin-bottom:6px;">অধ্যক্ষ মাওলানা মুহাম্মদ আব্দুর রহমান</h3>
+              <p id="principal-message" style="color:var(--ink-secondary); margin:0; font-size:0.95rem;"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="section-kicker" data-bn="নামাজের সময়সূচি" data-en="Daily Prayer Timetable">নামাজের সময়সূচি</div>
+          <h3 style="margin-bottom:14px;" data-bn="ক্যাম্পাস মসজিদের জামায়াতের সময়" data-en="Campus Mosque Jamaat Times">ক্যাম্পাস মসজিদের জামায়াতের সময়</h3>
+          <div class="grid-3" id="prayer-grid" style="gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 data-bn="সাম্প্রতিক নোটিশ" data-en="Latest Notices">সাম্প্রতিক নোটিশ</h3>
+            <button class="btn btn-secondary btn-sm" data-jump="notices" data-bn="সব নোটিশ" data-en="All Notices">সব নোটিশ</button>
+          </div>
+          <div id="home-notices-list" class="hairline-list"></div>
+        </div>
+
+        <div class="surface-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+            <h3 data-bn="প্রতিষ্ঠানের ইতিহাস ও লক্ষ্য" data-en="History &amp; Mission">প্রতিষ্ঠানের ইতিহাস ও লক্ষ্য</h3>
+          </div>
+          <p id="history-text" style="color:var(--ink-secondary); margin:0 0 18px;"></p>
+          <div class="meta-line" id="home-contact-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TUITION FEE PAYMENT SECTION -->
+    <section id="tab-fees" class="section">
+      <div class="section-kicker" data-bn="অনলাইন বেতন পোর্টাল" data-en="Online Tuition Payment">অনলাইন বেতন পোর্টাল</div>
+      <h2 class="section-title" data-bn="শিক্ষার্থীদের বেতন প্রদান ও রসিদ" data-en="Student Tuition Fee Payment &amp; Receipt">শিক্ষার্থীদের বেতন প্রদান ও রসিদ</h2>
+      <p class="section-lead" data-bn="অ্যাডমিন প্যানেল থেকে নির্ধারিত সময়সূচি (মাসিক, ৬ মাস পর পর বা ১২ মাস পর পর) অনুযায়ী অনলাইনে বেতন পরিশোধ করুন এবং রসিদ সংগ্রহ করুন।" data-en="Pay student tuition fees online according to the admin-configured schedule (monthly, half-yearly every 6 months, or yearly every 12 months).">অ্যাডমিন প্যানেল থেকে নির্ধারিত সময়সূচি (মাসিক, ৬ মাস পর পর বা ১২ মাস পর পর) অনুযায়ী অনলাইনে বেতন পরিশোধ করুন এবং রসিদ সংগ্রহ করুন।</p>
+
+      <div id="fee-schedule-banner" class="notice-box bronze"></div>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="surface-card">
+          <h3 style="margin-bottom:16px;" data-bn="বেতন জমা ফরম" data-en="Tuition Payment Form">বেতন জমা ফরম</h3>
+          <form id="fee-payment-form" class="form-grid">
+            <div class="form-group">
+              <label for="pay-dept" data-bn="বিভাগ / স্তর *" data-en="Department *">বিভাগ / স্তর *</label>
+              <select id="pay-dept" required>
+                <option value="Ebtedayee">ইবতেদায়ী (Ebtedayee)</option>
+                <option value="Dakhil">দাখিল (Dakhil)</option>
+                <option value="Alim">আলিম (Alim)</option>
+                <option value="Fazil">ফাযিল (Fazil)</option>
+                <option value="Kamil">কামিল (Kamil)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pay-roll" data-bn="শিক্ষার্থীর রোল নম্বর *" data-en="Student Roll Number *">শিক্ষার্থীর রোল নম্বর *</label>
+              <input type="text" id="pay-roll" required maxlength="30" placeholder="যেমন: ALM-201" />
+            </div>
+            <div class="form-group full">
+              <label for="pay-name" data-bn="শিক্ষার্থীর পূর্ণ নাম *" data-en="Student Full Name *">শিক্ষার্থীর পূর্ণ নাম *</label>
+              <input type="text" id="pay-name" required minlength="2" maxlength="120" placeholder="বাংলা বা ইংরেজিতে নাম লিখুন" />
+            </div>
+
+            <div class="form-group full">
+              <label data-bn="বেতন পরিশোধের মেয়াদ / চক্র" data-en="Billing Cycle / Period">বেতন পরিশোধের মেয়াদ / চক্র</label>
+              <div class="cycle-options" id="fee-cycle-selector"></div>
+              <div id="fee-cycle-note" style="font-size:0.83rem; color:var(--ink-muted); margin-top:4px;"></div>
+            </div>
+
+            <div class="form-group full">
+              <label for="pay-period-label" data-bn="মাস / মেয়াদের বিবরণ *" data-en="Period Label *">মাস / মেয়াদের বিবরণ *</label>
+              <input type="text" id="pay-period-label" required maxlength="80" placeholder="যেমন: জানুয়ারি - জুন ২০২৬" />
+            </div>
+
+            <div class="form-group full">
+              <div class="notice-box" id="fee-calculation-box" style="margin-bottom:0;"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="pay-method" data-bn="পেমেন্ট মাধ্যম *" data-en="Payment Method *">পেমেন্ট মাধ্যম *</label>
+              <select id="pay-method" required>
+                <option value="bkash">বিকাশ (bKash)</option>
+                <option value="nagad">নগদ (Nagad)</option>
+                <option value="rocket">রকেট (Rocket)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pay-amount" data-bn="মোট পরিমাণ (টাকা) *" data-en="Total Amount (BDT) *">মোট পরিমাণ (টাকা) *</label>
+              <input type="number" id="pay-amount" required min="1" max="1000000" class="tabular-nums" />
+            </div>
+            <div class="form-group">
+              <label for="pay-sender-phone" data-bn="প্রেরক মোবাইল নম্বর *" data-en="Sender Mobile Number *">প্রেরক মোবাইল নম্বর *</label>
+              <input type="text" id="pay-sender-phone" required minlength="6" maxlength="30" placeholder="017XXXXXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="pay-trx-id" data-bn="ট্রানজেকশন আইডি (TrxID) *" data-en="Transaction ID (TrxID) *">ট্রানজেকশন আইডি (TrxID) *</label>
+              <input type="text" id="pay-trx-id" required minlength="4" maxlength="40" placeholder="যেমন: TXN8K291M" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary" id="submit-fee-btn" data-bn="বেতন জমা নিশ্চিত করুন" data-en="Submit Fee Payment">বেতন জমা নিশ্চিত করুন</button>
+            </div>
+          </form>
+          <div id="fee-receipt-output" style="margin-top:20px;"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="surface-card">
+            <h3 style="margin-bottom:12px;" data-bn="মাদ্রাসার মোবাইল ব্যাংকিং নম্বর ও নিয়ম" data-en="Official Wallet Numbers &amp; Rules">মাদ্রাসার মোবাইল ব্যাংকিং নম্বর ও নিয়ম</h3>
+            <div id="wallet-numbers-box" class="hairline-list"></div>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="margin-bottom:12px;" data-bn="বেতন যাচাই ও শিক্ষার্থীর বকেয়া তথ্য" data-en="Verify Payment &amp; Student Fee Status">বেতন যাচাই ও শিক্ষার্থীর বকেয়া তথ্য</h3>
+            <div class="form-grid" style="margin-bottom:12px;">
+              <div class="form-group">
+                <label for="track-pay-code" data-bn="পেমেন্ট ট্র্যাকিং কোড" data-en="Payment Tracking Code">পেমেন্ট ট্র্যাকিং কোড</label>
+                <input type="text" id="track-pay-code" placeholder="PAY-2026-1001" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary" id="track-pay-btn" data-bn="স্ট্যাটাস দেখুন" data-en="Check Status">স্ট্যাটাস দেখুন</button>
+              </div>
+            </div>
+            <div id="track-pay-result"></div>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:18px 0;" />
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="lookup-student-roll" data-bn="রোল দিয়ে শিক্ষার্থীর বেতন স্ট্যাটাস" data-en="Student Status by Roll">রোল দিয়ে শিক্ষার্থীর বেতন স্ট্যাটাস</label>
+                <input type="text" id="lookup-student-roll" placeholder="ALM-201" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary" id="lookup-student-btn" data-bn="তথ্য খুঁজুন" data-en="Lookup Student">তথ্য খুঁজুন</button>
+              </div>
+            </div>
+            <div id="lookup-student-result" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DYNAMIC ONLINE ADMISSION SECTION -->
+    <section id="tab-admission" class="section">
+      <div class="section-kicker" data-bn="অনলাইন ভর্তি সিস্টেম" data-en="Online Admission System">অনলাইন ভর্তি সিস্টেম</div>
+      <h2 class="section-title" id="adm-form-title">অনলাইন ভর্তি ফরম</h2>
+      <p class="section-lead" id="adm-form-instructions">অ্যাডমিন কর্তৃক নির্ধারিত তথ্য ও কাগজপত্রসহ অনলাইন ভর্তি আবেদন সম্পন্ন করুন।</p>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="surface-card">
+          <form id="admission-form" class="form-grid">
+            <div id="adm-photo-block" class="form-group full" style="display:none;">
+              <label id="adm-photo-label" for="adm-photo-input">শিক্ষার্থীর পাসপোর্ট সাইজ ছবি</label>
+              <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+                <img id="adm-photo-preview" class="photo-preview" alt="Student preview" style="display:none;" />
+                <div style="flex:1; min-width:200px;">
+                  <input type="file" id="adm-photo-input" accept="image/*" />
+                  <div style="font-size:0.82rem; color:var(--ink-muted); margin-top:4px;" data-bn="সর্বোচ্চ ৩০০x৩৫০ পিক্সেল JPEG হিসেবে স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।" data-en="Automatically resized &amp; compressed for fast upload.">সর্বোচ্চ ৩০০x৩৫০ পিক্সেল JPEG হিসেবে স্বয়ংক্রিয়ভাবে সংরক্ষিত হবে।</div>
+                </div>
+              </div>
+            </div>
+            <div id="adm-dynamic-fields" class="form-grid full" style="grid-column:1 / -1;"></div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary" id="submit-adm-btn" data-bn="ভর্তি আবেদন জমা দিন" data-en="Submit Admission Application">ভর্তি আবেদন জমা দিন</button>
+            </div>
+          </form>
+          <div id="adm-success-box" style="margin-top:18px;"></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="surface-card">
+            <h3 style="margin-bottom:10px;" data-bn="প্রয়োজনীয় কাগজপত্র" data-en="Required Documents">প্রয়োজনীয় কাগজপত্র</h3>
+            <ul id="adm-docs-list" style="margin:0; padding-left:20px; color:var(--ink-secondary);"></ul>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="margin-bottom:12px;" data-bn="ভর্তি আবেদনের অবস্থা জানুন" data-en="Track Admission Status">ভর্তি আবেদনের অবস্থা জানুন</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="track-adm-code" data-bn="ভর্তি ট্র্যাকিং কোড" data-en="Admission Tracking Code">ভর্তি ট্র্যাকিং কোড</label>
+                <input type="text" id="track-adm-code" placeholder="ADM-2026-1001" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="button" class="btn btn-secondary" id="track-adm-btn" data-bn="যাচাই করুন" data-en="Check Status">যাচাই করুন</button>
+              </div>
+            </div>
+            <div id="track-adm-result" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACADEMIC PORTAL: RESULTS, ADMIT CARDS, SEAT PLANS, LIBRARY -->
+    <section id="tab-academic" class="section">
+      <div class="section-kicker" data-bn="একাডেমিক ও পরীক্ষা কর্নার" data-en="Academic &amp; Exam Portal">একাডেমিক ও পরীক্ষা কর্নার</div>
+      <h2 class="section-title" data-bn="ফলাফল, অ্যাডমিট কার্ড, সিট প্ল্যান ও লাইব্রেরি" data-en="Results, Admit Cards, Seat Plans &amp; Library">ফলাফল, অ্যাডমিট কার্ড, সিট প্ল্যান ও লাইব্রেরি</h2>
+
+      <div class="filter-bar no-print" id="academic-subtabs">
+        <button class="filter-btn active" data-sub="results" data-bn="পরীক্ষার ফলাফল" data-en="Exam Results">পরীক্ষার ফলাফল</button>
+        <button class="filter-btn" data-sub="admit" data-bn="অ্যাডমিট কার্ড" data-en="Admit Cards">অ্যাডমিট কার্ড</button>
+        <button class="filter-btn" data-sub="seatplans" data-bn="সিট প্ল্যান ও ক্লাস টেস্ট" data-en="Seat Plans &amp; Tests">সিট প্ল্যান ও ক্লাস টেস্ট</button>
+        <button class="filter-btn" data-sub="resources" data-bn="সিলেবাস ও রিসোর্স" data-en="Syllabus &amp; Resources">সিলেবাস ও রিসোর্স</button>
+        <button class="filter-btn" data-sub="library" data-bn="কেন্দ্রীয় লাইব্রেরি" data-en="Central Library">কেন্দ্রীয় লাইব্রেরি</button>
+      </div>
+
+      <div id="sub-results" class="subview">
+        <div class="surface-card no-print" style="margin-bottom:20px;">
+          <div class="form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <div class="form-group">
+              <label for="res-search-dept" data-bn="বিভাগ" data-en="Department">বিভাগ</label>
+              <select id="res-search-dept">
+                <option value="ALL">সকল বিভাগ</option>
+                <option value="Ebtedayee">ইবতেদায়ী</option>
+                <option value="Dakhil">দাখিল</option>
+                <option value="Alim">আলিম</option>
+                <option value="Fazil">ফাযিল</option>
+                <option value="Kamil">কামিল</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="res-search-roll" data-bn="রোল নম্বর" data-en="Roll Number">রোল নম্বর</label>
+              <input type="text" id="res-search-roll" placeholder="যেমন: ALM-201" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="search-results-btn" data-bn="ফলাফল খুঁজুন" data-en="Search Result">ফলাফল খুঁজুন</button>
+            </div>
+          </div>
+        </div>
+        <div id="results-output"></div>
+      </div>
+
+      <div id="sub-admit" class="subview" style="display:none;">
+        <div class="surface-card no-print" style="margin-bottom:20px;">
+          <div class="form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+            <div class="form-group">
+              <label for="admit-search-dept" data-bn="বিভাগ" data-en="Department">বিভাগ</label>
+              <select id="admit-search-dept">
+                <option value="ALL">সকল বিভাগ</option>
+                <option value="Ebtedayee">ইবতেদায়ী</option>
+                <option value="Dakhil">দাখিল</option>
+                <option value="Alim">আলিম</option>
+                <option value="Fazil">ফাযিল</option>
+                <option value="Kamil">কামিল</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="admit-search-roll" data-bn="রোল নম্বর" data-en="Roll Number">রোল নম্বর</label>
+              <input type="text" id="admit-search-roll" placeholder="যেমন: ALM-201" />
+            </div>
+            <div class="form-group" style="justify-content:flex-end;">
+              <button type="button" class="btn btn-primary" id="search-admit-btn" data-bn="অ্যাডমিট কার্ড খুঁজুন" data-en="Find Admit Card">অ্যাডমিট কার্ড খুঁজুন</button>
+            </div>
+          </div>
+        </div>
+        <div id="admit-output"></div>
+      </div>
+
+      <div id="sub-seatplans" class="subview" style="display:none;">
+        <div class="grid-2">
+          <div class="surface-card">
+            <h3 style="margin-bottom:14px;" data-bn="পরীক্ষার হল ও সিট প্ল্যান" data-en="Exam Seat Plans">পরীক্ষার হল ও সিট প্ল্যান</h3>
+            <div id="seatplans-list"></div>
+          </div>
+          <div class="surface-card">
+            <h3 style="margin-bottom:14px;" data-bn="সাপ্তাহিক ক্লাস টেস্ট নম্বর" data-en="Class Test Scores">সাপ্তাহিক ক্লাস টেস্ট নম্বর</h3>
+            <div id="classtests-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sub-resources" class="subview" style="display:none;">
+        <div class="surface-card">
+          <h3 style="margin-bottom:14px;" data-bn="পাঠ্যক্রম, একাডেমিক ক্যালেন্ডার ও থিসিস" data-en="Syllabus, Calendar &amp; Resources">পাঠ্যক্রম, একাডেমিক ক্যালেন্ডার ও থিসিস</h3>
+          <div id="resources-list" class="hairline-list"></div>
+        </div>
+      </div>
+
+      <div id="sub-library" class="subview" style="display:none;">
+        <div class="surface-card">
+          <h3 style="margin-bottom:14px;" data-bn="মাদ্রাসা কেন্দ্রীয় লাইব্রেরি ক্যাটালগ" data-en="Madrasah Library Catalog">মাদ্রাসা কেন্দ্রীয় লাইব্রেরি ক্যাটালগ</h3>
+          <div id="library-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NOTICES, ROUTINES & EVENTS SECTION -->
+    <section id="tab-notices" class="section">
+      <div class="section-kicker" data-bn="ঘোষণা, রুটিন ও মাহফিল" data-en="Notices, Routines &amp; Events">ঘোষণা, রুটিন ও মাহফিল</div>
+      <h2 class="section-title" data-bn="অফিসিয়াল নোটিশ বোর্ড ও ক্লাস রুটিন" data-en="Notice Board, Class Routines &amp; Events">অফিসিয়াল নোটিশ বোর্ড ও ক্লাস রুটিন</h2>
+
+      <div class="grid-2" style="margin-bottom:24px; align-items:start;">
+        <div class="surface-card">
+          <h3 style="margin-bottom:12px;" data-bn="নোটিশ বোর্ড" data-en="Official Notice Board">নোটিশ বোর্ড</h3>
+          <div class="filter-bar" id="notice-cat-filters">
+            <button class="filter-btn active" data-cat="ALL">সকল</button>
+            <button class="filter-btn" data-cat="urgent">জরুরি</button>
+            <button class="filter-btn" data-cat="admission">ভর্তি</button>
+            <button class="filter-btn" data-cat="exam">পরীক্ষা</button>
+            <button class="filter-btn" data-cat="general">সাধারণ</button>
+          </div>
+          <div id="all-notices-list" class="hairline-list"></div>
+        </div>
+
+        <div class="surface-card">
+          <h3 style="margin-bottom:12px;" data-bn="আসন্ন মাহফিল ও অনুষ্ঠানসমূহ" data-en="Upcoming Events &amp; Mahfil">আসন্ন মাহফিল ও অনুষ্ঠানসমূহ</h3>
+          <div id="events-list" class="hairline-list"></div>
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <h3 style="margin-bottom:12px;" data-bn="বিভাগ ভিত্তিক ক্লাস রুটিন" data-en="Department Class Routine">বিভাগ ভিত্তিক ক্লাস রুটিন</h3>
+        <div class="filter-bar" id="routine-dept-filters">
+          <button class="filter-btn active" data-dept="Ebtedayee">ইবতেদায়ী</button>
+          <button class="filter-btn" data-dept="Dakhil">দাখিল</button>
+          <button class="filter-btn" data-dept="Alim">আলিম</button>
+          <button class="filter-btn" data-dept="Fazil">ফাযিল</button>
+          <button class="filter-btn" data-dept="Kamil">কামিল</button>
+        </div>
+        <div id="routine-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- 6. FACULTY, GALLERY, DONATION & CONTACT SECTION -->
+    <section id="tab-campus" class="section">
+      <div class="section-kicker" data-bn="শিক্ষক, গ্যালারি, দান ও যোগাযোগ" data-en="Faculty, Gallery, Donation &amp; Contact">শিক্ষক, গ্যালারি, দান ও যোগাযোগ</div>
+      <h2 class="section-title" data-bn="আমাদের শিক্ষকমণ্ডলী ও সহায়তা কেন্দ্র" data-en="Faculty Directory, Donation &amp; Contact">আমাদের শিক্ষকমণ্ডলী ও সহায়তা কেন্দ্র</h2>
+
+      <div class="surface-card" style="margin-bottom:24px;">
+        <h3 style="margin-bottom:16px;" data-bn="মাদ্রাসার সম্মানিত শিক্ষকমণ্ডলী" data-en="Honourable Faculty Members">মাদ্রাসার সম্মানিত শিক্ষকমণ্ডলী</h3>
+        <div class="grid-3" id="teachers-grid"></div>
+      </div>
+
+      <div class="surface-card" style="margin-bottom:24px;">
+        <h3 style="margin-bottom:16px;" data-bn="ক্যাম্পাস ও একাডেমিক গ্যালারি" data-en="Campus &amp; Event Gallery">ক্যাম্পাস ও একাডেমিক গ্যালারি</h3>
+        <div class="grid-3" id="gallery-grid"></div>
+      </div>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="surface-card">
+          <h3 style="margin-bottom:14px;" data-bn="লিল্লাহ বোর্ডিং ও উন্নয়ন তহবিলে দান করুন" data-en="Online Zakat, Lillah &amp; Sadaqah">লিল্লাহ বোর্ডিং ও উন্নয়ন তহবিলে দান করুন</h3>
+          <form id="donation-form" class="form-grid">
+            <div class="form-group">
+              <label for="don-name" data-bn="দাতার নাম *" data-en="Donor Name *">দাতার নাম *</label>
+              <input type="text" id="don-name" required minlength="2" maxlength="120" />
+            </div>
+            <div class="form-group">
+              <label for="don-phone" data-bn="মোবাইল নম্বর *" data-en="Phone Number *">মোবাইল নম্বর *</label>
+              <input type="text" id="don-phone" required minlength="6" maxlength="30" />
+            </div>
+            <div class="form-group">
+              <label for="don-fund" data-bn="তহবিলের ধরন *" data-en="Fund Type *">তহবিলের ধরন *</label>
+              <select id="don-fund" required>
+                <option value="lillah">লিল্লাহ বোর্ডিং (এতিম তহবিল)</option>
+                <option value="zakat">যাকাত তহবিল</option>
+                <option value="construction">মসজিদ ও ভবন নির্মাণ</option>
+                <option value="general">সাধারণ অনুদান</option>
+                <option value="fitra">সদকাতুল ফিতর</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="don-amount" data-bn="পরিমাণ (টাকা) *" data-en="Amount (BDT) *">পরিমাণ (টাকা) *</label>
+              <input type="number" id="don-amount" required min="10" max="5000000" />
+            </div>
+            <div class="form-group">
+              <label for="don-method" data-bn="মাধ্যম *" data-en="Method *">মাধ্যম *</label>
+              <select id="don-method" required>
+                <option value="bkash">বিকাশ</option>
+                <option value="nagad">নগদ</option>
+                <option value="rocket">রকেট</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="don-trx" data-bn="ট্রানজেকশন আইডি (TrxID) *" data-en="TrxID *">ট্রানজেকশন আইডি (TrxID) *</label>
+              <input type="text" id="don-trx" required minlength="4" maxlength="40" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-bronze" data-bn="দান নিবন্ধন করুন" data-en="Submit Donation">দান নিবন্ধন করুন</button>
+            </div>
+          </form>
+          <div id="donation-receipt-box" style="margin-top:14px;"></div>
+        </div>
+
+        <div class="surface-card">
+          <h3 style="margin-bottom:14px;" data-bn="মাদ্রাসা অফিসে যোগাযোগ বার্তা" data-en="Send Message to Office">মাদ্রাসা অফিসে যোগাযোগ বার্তা</h3>
+          <form id="contact-form" class="form-grid">
+            <div class="form-group">
+              <label for="cnt-name" data-bn="আপনার নাম *" data-en="Your Name *">আপনার নাম *</label>
+              <input type="text" id="cnt-name" required minlength="2" maxlength="120" />
+            </div>
+            <div class="form-group">
+              <label for="cnt-phone" data-bn="মোবাইল নম্বর *" data-en="Phone *">মোবাইল নম্বর *</label>
+              <input type="text" id="cnt-phone" required minlength="6" maxlength="30" />
+            </div>
+            <div class="form-group full">
+              <label for="cnt-subject" data-bn="বিষয় *" data-en="Subject *">বিষয় *</label>
+              <input type="text" id="cnt-subject" required minlength="2" maxlength="160" />
+            </div>
+            <div class="form-group full">
+              <label for="cnt-message" data-bn="বিস্তারিত বার্তা *" data-en="Message *">বিস্তারিত বার্তা *</label>
+              <textarea id="cnt-message" rows="3" required minlength="5" maxlength="1500"></textarea>
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary" data-bn="বার্তা পাঠান" data-en="Send Message">বার্তা পাঠান</button>
+            </div>
+          </form>
+          <div id="contact-success-box" style="margin-top:14px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print">
+    <div class="container" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; align-items:center;">
+      <div>
+        <strong id="footer-name" style="color:var(--ink-primary);">আল-নূর কামিল (স্নাতকোত্তর) মাদ্রাসা</strong>
+        <div id="footer-address" style="margin-top:4px;"></div>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center;">
+        <a href="/user.html" style="color:var(--emerald-900); font-weight:600; text-decoration:none;">ইউজার পোর্টাল</a>
+        <a href="/admin.html" style="color:var(--emerald-900); font-weight:600; text-decoration:none;">অ্যাডমিন প্যানেল</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Event Registration Modal -->
+  <div id="event-modal" style="display:none; position:fixed; inset:0; z-index:80; background:rgba(28,25,23,0.55); align-items:center; justify-content:center; padding:20px;">
+    <div class="surface-card" style="max-width:480px; width:100%;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 id="event-modal-title">ইভেন্ট নিবন্ধন</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="close-event-modal">বন্ধ করুন</button>
+      </div>
+      <form id="event-reg-form" class="form-grid" style="grid-template-columns:1fr;">
+        <input type="hidden" id="ev-id" />
+        <input type="hidden" id="ev-title" />
+        <div class="form-group">
+          <label for="ev-name">অংশগ্রহণকারীর নাম *</label>
+          <input type="text" id="ev-name" required minlength="2" maxlength="120" />
+        </div>
+        <div class="form-group">
+          <label for="ev-phone">মোবাইল নম্বর *</label>
+          <input type="text" id="ev-phone" required minlength="6" maxlength="30" />
+        </div>
+        <div class="form-group">
+          <label for="ev-dept">বিভাগ বা ঠিকানা</label>
+          <input type="text" id="ev-dept" maxlength="160" />
+        </div>
+        <button type="submit" class="btn btn-primary">নিবন্ধন নিশ্চিত করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+    import {
+      getFirestore, doc, getDoc, getDocFromServer, getDocs, setDoc, addDoc,
+      collection, query, where, orderBy, writeBatch, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js';
+    import { getAuth } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js';
+
+    // Clear stale React VitePWA service workers if any exist from earlier session
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((reg) => reg.unregister().catch(() => {}));
+      }).catch(() => {});
+    }
+
+    const DEFAULT_SITE = {
+      nameBn: 'আল-নূর কামিল (স্নাতকোত্তর) মাদ্রাসা',
+      nameEn: 'Al-Noor Kamil (Masters) Madrasah',
+      taglineBn: 'ইবতেদায়ী, দাখিল, আলিম, ফাযিল (স্নাতক) ও কামিল (স্নাতকোত্তর) — বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড ও ইসলামি আরবি বিশ্ববিদ্যালয় অধিভুক্ত',
+      taglineEn: 'Ebtedayee, Dakhil, Alim, Fazil (Honours) & Kamil (Masters) — Affiliated with BMEB & Islamic Arabic University',
+      establishedYear: '১৯৯৮',
+      historyBn: '১৯৯৮ সালে প্রতিষ্ঠিত আল-নূর কামিল মাদ্রাসা ইবতেদায়ী থেকে কামিল (তাফসির, হাদিস ও ফিকহ) পর্যন্ত কুরআন-সুন্নাহ ও আধুনিক সমন্বিত শিক্ষার একটি ঐতিহ্যবাহী দ্বীনি শিক্ষা প্রতিষ্ঠান।',
+      historyEn: 'Established in 1998, Al-Noor Kamil Madrasah is a distinguished Alia Madrasah offering integrated Islamic & modern education from Ebtedayee through Kamil (Masters).',
+      principalNameBn: 'অধ্যক্ষ মাওলানা মুহাম্মদ আব্দুর রহমান (কামিল, এম.এ)',
+      principalNameEn: 'Principal Maulana Muhammad Abdur Rahman (Kamil, M.A)',
+      principalMessageBn: 'আসসালামু আলাইকুম। কুরআন-সুন্নাহর বিশুদ্ধ ইলম ও যুগোপযোগী আধুনিক শিক্ষার সমন্বয়ে যোগ্য আলেম ও আদর্শ নাগরিক গড়ে তোলাই আমাদের অঙ্গীকার।',
+      principalMessageEn: 'Assalamu Alaikum. Our mission is to nurture righteous scholars and ethical leaders combining classical Islamic sciences with modern academic excellence.',
+      addressBn: 'মসজিদ মার্কেট রোড, মিরপুর-১০, ঢাকা-১২১৬',
+      addressEn: 'Mosque Market Road, Mirpur-10, Dhaka-1216',
+      phone: '+880 1711-000111',
+      email: 'info@alnoor-madrasah.edu.bd',
+      statsStudents: 1250,
+      statsTeachers: 45,
+      statsDepartments: 5,
+      fajrTime: '05:15 AM',
+      dhuhrTime: '01:15 PM',
+      asrTime: '04:30 PM',
+      maghribTime: '06:05 PM',
+      ishaTime: '08:00 PM',
+      jummahTime: '01:30 PM'
+    };
+
+    const DEFAULT_FEE_CONFIG = {
+      billingCycle: 'monthly', // 'monthly' | 'half_yearly' | 'yearly'
+      allowStudentCycleChoice: false,
+      halfYearlyDiscountPercent: 5,
+      yearlyDiscountPercent: 10,
+      departmentFees: {
+        Ebtedayee: 800,
+        Dakhil: 1200,
+        Alim: 1500,
+        Fazil: 1800,
+        Kamil: 2200
+      },
+      bkashNumber: '01711-000111 (Merchant)',
+      nagadNumber: '01711-000112 (Personal)',
+      rocketNumber: '01711-000113-8',
+      paymentInstructionsBn: 'অ্যাডমিন প্যানেল থেকে নির্ধারিত বেতন চক্র অনুযায়ী Send Money / Payment করে নিচে সঠিক TrxID দিন।',
+      paymentInstructionsEn: 'Send tuition fee to the official wallet according to the active billing schedule and submit the TrxID below.'
+    };
+
+    const DEFAULT_FORM_CONFIG = {
+      formTitleBn: 'অনলাইন ভর্তি আবেদন ফরম (ইবতেদায়ী - কামিল)',
+      formTitleEn: 'Online Admission Application Form (Ebtedayee - Kamil)',
+      instructionsBn: 'ভর্তি ফরমের সকল আবশ্যকীয় তথ্য সঠিকভাবে পূরণ করে আবেদন জমা দিন।',
+      instructionsEn: 'Please fill out all required fields accurately and submit your application.',
+      requirePhoto: true,
+      photoRequired: false,
+      photoLabelBn: 'শিক্ষার্থীর পাসপোর্ট সাইজ ছবি',
+      photoLabelEn: 'Student Passport Size Photo',
+      fields: [
+        { key: 'studentNameBn', labelBn: 'শিক্ষার্থীর নাম (বাংলায়)', labelEn: 'Student Name (Bangla)', type: 'text', visible: true, required: true, isCore: true, order: 1 },
+        { key: 'studentNameEn', labelBn: 'শিক্ষার্থীর নাম (ইংরেজিতে)', labelEn: 'Student Name (English)', type: 'text', visible: true, required: false, isCore: true, order: 2 },
+        { key: 'fatherName', labelBn: 'পিতার নাম', labelEn: "Father's Name", type: 'text', visible: true, required: true, isCore: true, order: 3 },
+        { key: 'motherName', labelBn: 'মাতার নাম', labelEn: "Mother's Name", type: 'text', visible: true, required: false, isCore: true, order: 4 },
+        { key: 'guardianPhone', labelBn: 'অভিভাবকের মোবাইল নম্বর', labelEn: 'Guardian Phone', type: 'tel', visible: true, required: true, isCore: true, order: 5 },
+        { key: 'department', labelBn: 'ভর্তিচ্ছু বিভাগ / স্তর', labelEn: 'Target Department', type: 'select', visible: true, required: true, isCore: true, order: 6, options: ['Ebtedayee', 'Dakhil', 'Alim', 'Fazil', 'Kamil'] },
+        { key: 'dateOfBirth', labelBn: 'জন্ম তারিখ', labelEn: 'Date of Birth', type: 'date', visible: true, required: false, isCore: true, order: 7 },
+        { key: 'previousSchool', labelBn: 'পূর্ববর্তী মাদ্রাসা / স্কুল', labelEn: 'Previous Institution', type: 'text', visible: true, required: false, isCore: true, order: 8 },
+        { key: 'address', labelBn: 'বর্তমান ঠিকানা', labelEn: 'Present Address', type: 'textarea', visible: true, required: false, isCore: true, order: 9 }
+      ],
+      requiredDocumentsBn: ['শিক্ষার্থীর জন্ম নিবন্ধন সনদের ফটোকপি', 'পিতা/মাতার জাতীয় পরিচয়পত্রের ফটোকপি', 'পূর্ববর্তী শ্রেণির মার্কশিট / প্রশংসাপত্র'],
+      requiredDocumentsEn: ['Birth Registration Certificate copy', 'Parent NID copy', 'Previous Marksheet / Testimonial']
+    };
+
+    const state = {
+      lang: 'bn',
+      db: null,
+      auth: null,
+      site: { ...DEFAULT_SITE },
+      feeConfig: { ...DEFAULT_FEE_CONFIG },
+      formConfig: { ...DEFAULT_FORM_CONFIG },
+      selectedCycle: 'monthly',
+      photoDataUrl: '',
+      notices: [],
+      routines: [],
+      teachers: [],
+      gallery: [],
+      results: [],
+      admitCards: [],
+      seatPlans: [],
+      classTests: [],
+      resources: [],
+      libraryBooks: [],
+      events: [],
+      noticeFilter: 'ALL',
+      routineDept: 'Ebtedayee'
+    };
+
+    const DEPT_BN = {
+      Ebtedayee: 'ইবতেদায়ী',
+      Dakhil: 'দাখিল',
+      Alim: 'আলিম',
+      Fazil: 'ফাযিল',
+      Kamil: 'কামিল',
+      Administration: 'প্রশাসন',
+      All: 'সকল'
+    };
+
+    const CYCLE_META = {
+      monthly: { months: 1, bn: 'মাসিক (প্রতি ১ মাস পর পর)', en: 'Monthly (Every 1 Month)', shortBn: '১ মাস' },
+      half_yearly: { months: 6, bn: 'ষান্মাসিক (প্রতি ৬ মাস পর পর)', en: 'Half-Yearly (Every 6 Months)', shortBn: '৬ মাস' },
+      yearly: { months: 12, bn: 'বার্ষিক (প্রতি ১২ মাস পর পর)', en: 'Yearly (Every 12 Months)', shortBn: '১২ মাস' }
+    };
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg, isError = false) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = isError ? 'toast show error' : 'toast show';
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove('show'), 4000);
+    }
+
+    function handleFirestoreError(err, operationType, path) {
+      const errInfo = {
+        error: err instanceof Error ? err.message : String(err),
+        authInfo: {
+          userId: state.auth?.currentUser?.uid || null,
+          email: state.auth?.currentUser?.email || null
+        },
+        operationType,
+        path
+      };
+      console.error('Firestore Error:', JSON.stringify(errInfo));
+      return errInfo;
+    }
+
+    function randomTracking(prefix) {
+      const yr = new Date().getFullYear();
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `${prefix}-${yr}-${num}`;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.section').forEach((s) => s.classList.remove('active'));
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.mobile-drawer-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.getElementById('mobile-drawer').classList.remove('open');
+      document.getElementById('mobile-menu-toggle').setAttribute('aria-expanded', 'false');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('lang-bn').classList.toggle('active', lang === 'bn');
+      document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+
+      document.querySelectorAll('[data-bn][data-en]').forEach((el) => {
+        el.textContent = lang === 'bn' ? el.dataset.bn : el.dataset.en;
+      });
+      renderSiteSettings();
+      renderFeeConfigUI();
+      renderAdmissionForm();
+      renderHomeNotices();
+      renderNotices();
+      renderRoutines();
+      renderTeachers();
+      renderGallery();
+      renderEvents();
+      renderAcademicLists();
+    }
+
+    function renderSiteSettings() {
+      const s = state.site;
+      const bn = state.lang === 'bn';
+      document.getElementById('brand-wordmark').textContent = bn ? s.nameBn : s.nameEn;
+      document.getElementById('hero-title').textContent = bn ? s.nameBn : s.nameEn;
+      document.getElementById('hero-subtitle').textContent = bn ? (s.taglineBn || DEFAULT_SITE.taglineBn) : (s.taglineEn || DEFAULT_SITE.taglineEn);
+      document.getElementById('hero-kicker').textContent = bn
+        ? `স্থাপিত ${s.establishedYear || '১৯৯৮'} · বাংলাদেশ মাদ্রাসা শিক্ষা বোর্ড ও ইসলামি আরবি বিশ্ববিদ্যালয় অধিভুক্ত`
+        : `Est. ${s.establishedYear || '1998'} · Affiliated with BMEB & Islamic Arabic University`;
+      document.getElementById('stat-students').textContent = String(s.statsStudents ?? 1250);
+      document.getElementById('stat-teachers').textContent = String(s.statsTeachers ?? 45);
+      document.getElementById('stat-departments').textContent = String(s.statsDepartments ?? 5);
+      document.getElementById('principal-name').textContent = bn ? (s.principalNameBn || DEFAULT_SITE.principalNameBn) : (s.principalNameEn || DEFAULT_SITE.principalNameEn);
+      document.getElementById('principal-message').textContent = bn ? (s.principalMessageBn || DEFAULT_SITE.principalMessageBn) : (s.principalMessageEn || DEFAULT_SITE.principalMessageEn);
+      document.getElementById('history-text').textContent = bn ? (s.historyBn || DEFAULT_SITE.historyBn) : (s.historyEn || DEFAULT_SITE.historyEn);
+      document.getElementById('footer-name').textContent = bn ? s.nameBn : s.nameEn;
+      document.getElementById('footer-address').textContent = `${bn ? s.addressBn : s.addressEn} · ${s.phone} · ${s.email}`;
+      document.getElementById('home-contact-line').innerHTML = `
+        <span>${escapeHtml(bn ? s.addressBn : s.addressEn)}</span>
+        <span aria-hidden="true">·</span>
+        <span class="tabular-nums">${escapeHtml(s.phone)}</span>
+        <span aria-hidden="true">·</span>
+        <span>${escapeHtml(s.email)}</span>
+      `;
+
+      const prayers = [
+        { kBn: 'ফজর', kEn: 'Fajr', v: s.fajrTime || '05:15 AM' },
+        { kBn: 'যোহর', kEn: 'Dhuhr', v: s.dhuhrTime || '01:15 PM' },
+        { kBn: 'আসর', kEn: 'Asr', v: s.asrTime || '04:30 PM' },
+        { kBn: 'মাগরিব', kEn: 'Maghrib', v: s.maghribTime || '06:05 PM' },
+        { kBn: 'এশা', kEn: 'Isha', v: s.ishaTime || '08:00 PM' },
+        { kBn: 'জুমুআহ', kEn: 'Jumuah', v: s.jummahTime || '01:30 PM' }
+      ];
+      document.getElementById('prayer-grid').innerHTML = prayers.map((p) => `
+        <div style="border:1px solid var(--border); border-radius:6px; padding:10px 12px; background:var(--bg-canvas);">
+          <div style="font-size:0.82rem; color:var(--ink-muted);">${bn ? p.kBn : p.kEn}</div>
+          <div class="tabular-nums" style="font-weight:600; color:var(--emerald-900); margin-top:2px;">${escapeHtml(p.v)}</div>
+        </div>
+      `).join('');
+    }
+
+    function computeFeeAmount(dept, cycle) {
+      const fc = state.feeConfig;
+      const monthlyRate = Number(fc.departmentFees?.[dept] ?? 1200);
+      const months = CYCLE_META[cycle]?.months || 1;
+      const discountPct = cycle === 'half_yearly'
+        ? Number(fc.halfYearlyDiscountPercent || 0)
+        : cycle === 'yearly'
+          ? Number(fc.yearlyDiscountPercent || 0)
+          : 0;
+      const gross = monthlyRate * months;
+      const discount = Math.round((gross * discountPct) / 100);
+      const total = Math.max(1, gross - discount);
+      return { monthlyRate, months, discountPct, gross, discount, total };
+    }
+
+    function defaultPeriodLabel(cycle) {
+      const yr = new Date().getFullYear();
+      const bn = state.lang === 'bn';
+      if (cycle === 'yearly') return bn ? `বার্ষিক বেতন ${yr} (১২ মাস)` : `Annual Fee ${yr} (12 Months)`;
+      if (cycle === 'half_yearly') return bn ? `ষান্মাসিক বেতন ${yr} (৬ মাস)` : `Half-Yearly Fee ${yr} (6 Months)`;
+      return bn ? `মাসিক বেতন ${yr} (১ মাস)` : `Monthly Fee ${yr} (1 Month)`;
+    }
+
+    function renderFeeConfigUI() {
+      const fc = state.feeConfig;
+      const bn = state.lang === 'bn';
+      if (!fc.allowStudentCycleChoice || !CYCLE_META[state.selectedCycle]) {
+        state.selectedCycle = fc.billingCycle || 'monthly';
+      }
+
+      const activeMeta = CYCLE_META[fc.billingCycle || 'monthly'];
+      document.getElementById('stat-billing-cycle').textContent = bn ? activeMeta.bn : activeMeta.en;
+
+      const banner = document.getElementById('fee-schedule-banner');
+      banner.innerHTML = bn
+        ? `<strong>অ্যাডমিন নির্ধারিত বেতন সময়সূচি:</strong> ${escapeHtml(activeMeta.bn)} ${fc.allowStudentCycleChoice ? '· শিক্ষার্থী চাইলে ১, ৬ বা ১২ মাসের অপশন বেছে নিতে পারবেন।' : '· সকল শিক্ষার্থীর জন্য এই সময়সূচি বাধ্যতামূলক।'}`
+        : `<strong>Admin Active Schedule:</strong> ${escapeHtml(activeMeta.en)} ${fc.allowStudentCycleChoice ? '· Students may also choose 1, 6, or 12 months.' : '· Enforced for all fee payments.'}`;
+
+      const selectorEl = document.getElementById('fee-cycle-selector');
+      selectorEl.innerHTML = ['monthly', 'half_yearly', 'yearly'].map((cycleKey) => {
+        const meta = CYCLE_META[cycleKey];
+        const isSelected = state.selectedCycle === cycleKey;
+        const locked = !fc.allowStudentCycleChoice && fc.billingCycle !== cycleKey;
+        const disc = cycleKey === 'half_yearly' ? fc.halfYearlyDiscountPercent : cycleKey === 'yearly' ? fc.yearlyDiscountPercent : 0;
+        return `
+          <button type="button" class="cycle-card ${isSelected ? 'active' : ''}" data-cycle="${cycleKey}" ${locked ? 'disabled' : ''}>
+            <div style="font-weight:700; color:var(--ink-primary);">${bn ? meta.shortBn : `${meta.months} Month(s)`}</div>
+            <div style="font-size:0.8rem; color:var(--ink-secondary); margin-top:2px;">${bn ? meta.bn : meta.en}</div>
+            ${disc > 0 ? `<div style="font-size:0.78rem; color:var(--emerald-900); font-weight:600; margin-top:4px;">${bn ? `${disc}% ছাড়` : `${disc}% Discount`}</div>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      selectorEl.querySelectorAll('button[data-cycle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          state.selectedCycle = btn.dataset.cycle;
+          document.getElementById('pay-period-label').value = defaultPeriodLabel(state.selectedCycle);
+          renderFeeConfigUI();
+        });
+      });
+
+      document.getElementById('fee-cycle-note').textContent = fc.allowStudentCycleChoice
+        ? (bn ? 'আপনি চাইলে মাসিক, ৬ মাস বা ১২ মাসের যেকোনো একটি নির্বাচন করতে পারেন।' : 'You may select 1-month, 6-month, or 12-month billing.')
+        : (bn ? 'বেতনের মেয়াদ অ্যাডমিন প্যানেল থেকে নির্ধারিত রয়েছে।' : 'Billing period is locked by the Madrasah administration.');
+
+      const dept = document.getElementById('pay-dept').value || 'Alim';
+      const calc = computeFeeAmount(dept, state.selectedCycle);
+      document.getElementById('pay-amount').value = String(calc.total);
+      const periodInput = document.getElementById('pay-period-label');
+      if (!periodInput.value.trim()) periodInput.value = defaultPeriodLabel(state.selectedCycle);
+
+      document.getElementById('fee-calculation-box').innerHTML = bn
+        ? `<div><strong>হিসাব বিবরণী (${escapeHtml(DEPT_BN[dept] || dept)}):</strong> মাসিক হার <span class="tabular-nums">৳${calc.monthlyRate}</span> × <span class="tabular-nums">${calc.months}</span> মাস = <span class="tabular-nums">৳${calc.gross}</span> ${calc.discount > 0 ? `− ছাড় (${calc.discountPct}%) <span class="tabular-nums">৳${calc.discount}</span>` : ''} → <strong>মোট প্রদেয়: <span class="tabular-nums">৳${calc.total}</span></strong></div>`
+        : `<div><strong>Breakdown (${escapeHtml(dept)}):</strong> Monthly <span class="tabular-nums">৳${calc.monthlyRate}</span> × <span class="tabular-nums">${calc.months}</span> months = <span class="tabular-nums">৳${calc.gross}</span> ${calc.discount > 0 ? `− Discount (${calc.discountPct}%) <span class="tabular-nums">৳${calc.discount}</span>` : ''} → <strong>Total Due: <span class="tabular-nums">৳${calc.total}</span></strong></div>`;
+
+      const deptRows = Object.entries(fc.departmentFees || {}).map(([k, v]) => `
+        <div style="display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border); font-size:0.88rem;">
+          <span>${escapeHtml(bn ? (DEPT_BN[k] || k) : k)}</span>
+          <span class="tabular-nums">৳${v} / ${bn ? 'মাস' : 'mo'}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('wallet-numbers-box').innerHTML = `
+        <div><strong>bKash:</strong> <span class="tabular-nums">${escapeHtml(fc.bkashNumber)}</span></div>
+        <div><strong>Nagad:</strong> <span class="tabular-nums">${escapeHtml(fc.nagadNumber)}</span></div>
+        <div><strong>Rocket:</strong> <span class="tabular-nums">${escapeHtml(fc.rocketNumber)}</span></div>
+        <div style="color:var(--ink-secondary); font-size:0.88rem;">${escapeHtml(bn ? (fc.paymentInstructionsBn || '') : (fc.paymentInstructionsEn || ''))}</div>
+        <div>${deptRows}</div>
+      `;
+    }
+
+    function renderAdmissionForm() {
+      const cfg = state.formConfig;
+      const bn = state.lang === 'bn';
+      document.getElementById('adm-form-title').textContent = bn ? cfg.formTitleBn : cfg.formTitleEn;
+      document.getElementById('adm-form-instructions').textContent = bn ? (cfg.instructionsBn || '') : (cfg.instructionsEn || '');
+
+      const photoBlock = document.getElementById('adm-photo-block');
+      photoBlock.style.display = cfg.requirePhoto ? 'flex' : 'none';
+      document.getElementById('adm-photo-label').textContent = `${bn ? cfg.photoLabelBn : cfg.photoLabelEn}${cfg.photoRequired ? ' *' : ''}`;
+
+      const fields = [...(cfg.fields || [])]
+        .filter((f) => f.visible !== false)
+        .sort((a, b) => (a.order || 99) - (b.order || 99));
+
+      document.getElementById('adm-dynamic-fields').innerHTML = fields.map((f) => {
+        const label = `${escapeHtml(bn ? f.labelBn : (f.labelEn || f.labelBn))}${f.required ? ' *' : ''}`;
+        const reqAttr = f.required ? 'required' : '';
+        const fullClass = f.type === 'textarea' ? 'full' : '';
+        if (f.type === 'select') {
+          const opts = (f.options && f.options.length ? f.options : ['Ebtedayee', 'Dakhil', 'Alim', 'Fazil', 'Kamil'])
+            .map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(bn ? (DEPT_BN[o] || o) : o)}</option>`).join('');
+          return `<div class="form-group ${fullClass}"><label for="adm-f-${escapeHtml(f.key)}">${label}</label><select id="adm-f-${escapeHtml(f.key)}" data-field-key="${escapeHtml(f.key)}" ${reqAttr}>${opts}</select></div>`;
+        }
+        if (f.type === 'textarea') {
+          return `<div class="form-group ${fullClass}"><label for="adm-f-${escapeHtml(f.key)}">${label}</label><textarea id="adm-f-${escapeHtml(f.key)}" data-field-key="${escapeHtml(f.key)}" rows="2" maxlength="300" ${reqAttr}></textarea></div>`;
+        }
+        return `<div class="form-group ${fullClass}"><label for="adm-f-${escapeHtml(f.key)}">${label}</label><input type="${escapeHtml(f.type || 'text')}" id="adm-f-${escapeHtml(f.key)}" data-field-key="${escapeHtml(f.key)}" maxlength="160" ${reqAttr} /></div>`;
+      }).join('');
+
+      const docs = bn ? (cfg.requiredDocumentsBn || []) : (cfg.requiredDocumentsEn || []);
+      document.getElementById('adm-docs-list').innerHTML = docs.map((d) => `<li style="margin-bottom:6px;">${escapeHtml(d)}</li>`).join('');
+    }
+
+    function renderHomeNotices() {
+      const bn = state.lang === 'bn';
+      const sorted = [...state.notices].sort((a, b) => Number(b.isPinned) - Number(a.isPinned)).slice(0, 4);
+      const container = document.getElementById('home-notices-list');
+      if (!sorted.length) {
+        container.innerHTML = `<div style="color:var(--ink-muted);">${bn ? 'কোনো নোটিশ পাওয়া যায়নি।' : 'No notices published yet.'}</div>`;
+        return;
+      }
+      container.innerHTML = sorted.map((n) => `
+        <div>
+          <div class="meta-line">
+            <span>${escapeHtml(n.category.toUpperCase())}</span>
+            <span aria-hidden="true">·</span>
+            <span class="tabular-nums">${escapeHtml(n.dateStr)}</span>
+            ${n.isPinned ? `<span aria-hidden="true">·</span><span style="color:var(--bronze-800); font-weight:600;">${bn ? 'পিন করা' : 'Pinned'}</span>` : ''}
+          </div>
+          <div style="font-weight:600; margin-top:4px;">${escapeHtml(bn ? n.titleBn : n.titleEn)}</div>
+          <div style="font-size:0.9rem; color:var(--ink-secondary); margin-top:2px;">${escapeHtml(bn ? n.contentBn : n.contentEn)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderNotices() {
+      const bn = state.lang === 'bn';
+      const filtered = state.noticeFilter === 'ALL'
+        ? state.notices
+        : state.notices.filter((n) => n.category === state.noticeFilter);
+      const sorted = [...filtered].sort((a, b) => Number(b.isPinned) - Number(a.isPinned));
+      const el = document.getElementById('all-notices-list');
+      if (!sorted.length) {
+        el.innerHTML = `<div style="color:var(--ink-muted);">${bn ? 'এই বিভাগে কোনো নোটিশ নেই।' : 'No notices in this category.'}</div>`;
+        return;
+      }
+      el.innerHTML = sorted.map((n) => `
+        <div>
+          <div class="meta-line">
+            <span>${escapeHtml(n.category)}</span>
+            <span aria-hidden="true">·</span>
+            <span class="tabular-nums">${escapeHtml(n.dateStr)}</span>
+            ${n.isPinned ? `<span aria-hidden="true">·</span><span style="color:var(--bronze-800); font-weight:600;">${bn ? 'গুরুত্বপূর্ণ' : 'Pinned'}</span>` : ''}
+          </div>
+          <div style="font-weight:700; margin-top:4px;">${escapeHtml(bn ? n.titleBn : n.titleEn)}</div>
+          <p style="margin:4px 0 0; color:var(--ink-secondary); font-size:0.92rem;">${escapeHtml(bn ? n.contentBn : n.contentEn)}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderRoutines() {
+      const bn = state.lang === 'bn';
+      const rows = state.routines.filter((r) => r.department === state.routineDept);
+      const wrap = document.getElementById('routine-table-wrap');
+      if (!rows.length) {
+        wrap.innerHTML = `<div style="color:var(--ink-muted);">${bn ? 'এই বিভাগের রুটিন এখনো যুক্ত করা হয়নি।' : 'No class routine added for this department yet.'}</div>`;
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>${bn ? 'দিন' : 'Day'}</th>
+                <th>${bn ? 'সময়' : 'Time'}</th>
+                <th>${bn ? 'শ্রেণি' : 'Class'}</th>
+                <th>${bn ? 'বিষয়' : 'Subject'}</th>
+                <th>${bn ? 'শিক্ষক' : 'Teacher'}</th>
+                <th>${bn ? 'কক্ষ' : 'Room'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r) => `
+                <tr>
+                  <td>${escapeHtml(r.dayOfWeek)}</td>
+                  <td class="tabular-nums">${escapeHtml(r.timeSlot)}</td>
+                  <td>${escapeHtml(bn ? r.classNameBn : r.classNameEn)}</td>
+                  <td><strong>${escapeHtml(bn ? r.subjectBn : r.subjectEn)}</strong></td>
+                  <td>${escapeHtml(bn ? r.teacherNameBn : r.teacherNameEn)}</td>
+                  <td class="tabular-nums">${escapeHtml(r.room || '-')}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderEvents() {
+      const bn = state.lang === 'bn';
+      const el = document.getElementById('events-list');
+      if (!state.events.length) {
+        el.innerHTML = `<div style="color:var(--ink-muted);">${bn ? 'কোনো ইভেন্ট নির্ধারিত নেই।' : 'No events scheduled.'}</div>`;
+        return;
+      }
+      el.innerHTML = state.events.map((ev) => `
+        <div>
+          <div class="meta-line">
+            <span>${escapeHtml(ev.eventType)}</span>
+            <span aria-hidden="true">·</span>
+            <span class="tabular-nums">${escapeHtml(ev.eventDate)}</span>
+            <span aria-hidden="true">·</span>
+            <span>${escapeHtml(bn ? ev.venueBn : (ev.venueEn || ev.venueBn))}</span>
+          </div>
+          <div style="font-weight:700; margin-top:4px;">${escapeHtml(bn ? ev.titleBn : (ev.titleEn || ev.titleBn))}</div>
+          ${ev.chiefGuestBn ? `<div style="font-size:0.88rem; color:var(--ink-secondary);">${bn ? 'প্রধান অতিথি:' : 'Chief Guest:'} ${escapeHtml(ev.chiefGuestBn)}</div>` : ''}
+          ${ev.registrationOpen ? `<button type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;" data-event-reg="${escapeHtml(ev.id)}" data-event-title="${escapeHtml(ev.titleBn)}">${bn ? 'অংশগ্রহণ নিবন্ধন' : 'Register'}</button>` : ''}
+        </div>
+      `).join('');
+
+      el.querySelectorAll('[data-event-reg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('ev-id').value = btn.dataset.eventReg;
+          document.getElementById('ev-title').value = btn.dataset.eventTitle;
+          document.getElementById('event-modal-title').textContent = btn.dataset.eventTitle;
+          document.getElementById('event-modal').style.display = 'flex';
+        });
+      });
+    }
+
+    function renderTeachers() {
+      const bn = state.lang === 'bn';
+      const el = document.getElementById('teachers-grid');
+      if (!state.teachers.length) {
+        el.innerHTML = `<div style="color:var(--ink-muted);">${bn ? 'শিক্ষক তালিকা খালি।' : 'No faculty records found.'}</div>`;
+        return;
+      }
+      el.innerHTML = state.teachers.map((t) => `
+        <div class="surface-card" style="padding:18px;">
+          <div class="meta-line">
+            <span>${escapeHtml(bn ? (DEPT_BN[t.department] || t.department) : t.department)}</span>
+            ${t.experienceYears ? `<span aria-hidden="true">·</span><span>${t.experienceYears} ${bn ? 'বছরের অভিজ্ঞতা' : 'yrs exp'}</span>` : ''}
+          </div>
+          <h4 style="margin-top:6px; font-size:1.08rem;">${escapeHtml(bn ? t.nameBn : t.nameEn)}</h4>
+          <div style="color:var(--emerald-900); font-weight:600; font-size:0.9rem;">${escapeHtml(bn ? t.designationBn : t.designationEn)}</div>
+          <div style="color:var(--ink-secondary); font-size:0.86rem; margin-top:6px;">${escapeHtml(bn ? t.qualificationBn : t.qualificationEn)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderGallery() {
+      const bn = state.lang === 'bn';
+      const el = document.getElementById('gallery-grid');
+      if (!state.gallery.length) {
+        el.innerHTML = `<div style="color:var(--ink-muted);">${bn ? 'গ্যালারি খালি।' : 'No photos available.'}</div>`;
+        return;
+      }
+      el.innerHTML = state.gallery.map((g) => `
+        <div class="surface-card" style="padding:0; overflow:hidden;">
+          <div style="height:190px; background:var(--bg-subtle);">
+            <img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(bn ? g.titleBn : g.titleEn)}" referrerpolicy="no-referrer" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-fallback" style="display:none; min-height:190px;">${escapeHtml(bn ? g.titleBn : g.titleEn)}</div>
+          </div>
+          <div style="padding:14px 16px;">
+            <div class="meta-line"><span>${escapeHtml(g.category)}</span><span aria-hidden="true">·</span><span class="tabular-nums">${escapeHtml(g.dateStr)}</span></div>
+            <div style="font-weight:700; margin-top:4px;">${escapeHtml(bn ? g.titleBn : g.titleEn)}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderResultsOutput(items) {
+      const bn = state.lang === 'bn';
+      const el = document.getElementById('results-output');
+      if (!items.length) {
+        el.innerHTML = `<div class="surface-card">${bn ? 'প্রকাশিত কোনো ফলাফল পাওয়া যায়নি।' : 'No published exam results matched.'}</div>`;
+        return;
+      }
+      el.innerHTML = items.map((r) => `
+        <div class="surface-card" style="margin-bottom:20px;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:flex-start; margin-bottom:14px;">
+            <div>
+              <div class="meta-line"><span>${escapeHtml(bn ? (DEPT_BN[r.department] || r.department) : r.department)}</span><span aria-hidden="true">·</span><span class="tabular-nums">${escapeHtml(r.examYear)}</span></div>
+              <h3 style="margin-top:4px;">${escapeHtml(bn ? r.examNameBn : r.examNameEn)}</h3>
+              <div style="margin-top:4px;"><strong>${escapeHtml(bn ? r.studentNameBn : r.studentNameEn)}</strong> · ${bn ? 'রোল:' : 'Roll:'} <span class="tabular-nums">${escapeHtml(r.rollNumber)}</span> · ${escapeHtml(r.className)}</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:1.35rem; font-weight:700; color:var(--emerald-900);" class="tabular-nums">${escapeHtml(r.grade)} (${r.totalMarks}/${r.maxMarks})</div>
+              <button type="button" class="btn btn-secondary btn-sm no-print" style="margin-top:8px;" onclick="window.print()">${bn ? 'মার্কশিট প্রিন্ট' : 'Print Marksheet'}</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${bn ? 'বিষয়' : 'Subject'}</th>
+                  <th>${bn ? 'পূর্ণমান' : 'Full Marks'}</th>
+                  <th>${bn ? 'প্রাপ্ত নম্বর' : 'Obtained'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(r.subjects || []).map((s) => `
+                  <tr>
+                    <td>${escapeHtml(bn ? (s.subjectBn || s.subjectEn) : (s.subjectEn || s.subjectBn))}</td>
+                    <td class="tabular-nums">${s.fullMarks ?? 100}</td>
+                    <td class="tabular-nums"><strong>${s.marks ?? 0}</strong></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdmitOutput(items) {
+      const bn = state.lang === 'bn';
+      const el = document.getElementById('admit-output');
+      if (!items.length) {
+        el.innerHTML = `<div class="surface-card">${bn ? 'ইস্যুকৃত কোনো অ্যাডমিট কার্ড পাওয়া যায়নি।' : 'No issued admit cards matched.'}</div>`;
+        return;
+      }
+      el.innerHTML = items.map((c) => `
+        <div class="surface-card" style="margin-bottom:20px; border:2px solid var(--emerald-900);">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:14px; margin-bottom:14px;">
+            <div>
+              <div style="font-weight:700; color:var(--emerald-900); font-size:1.15rem;">${escapeHtml(bn ? state.site.nameBn : state.site.nameEn)}</div>
+              <h3 style="margin-top:4px;">${bn ? 'প্রবেশপত্র / অ্যাডমিট কার্ড' : 'Official Admit Card'} — ${escapeHtml(bn ? c.examNameBn : c.examNameEn)}</h3>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">${bn ? 'প্রিন্ট করুন' : 'Print Admit Card'}</button>
+          </div>
+          <div class="grid-2" style="gap:12px; font-size:0.94rem;">
+            <div><strong>${bn ? 'শিক্ষার্থীর নাম:' : 'Student Name:'}</strong> ${escapeHtml(bn ? c.studentNameBn : (c.studentNameEn || c.studentNameBn))}</div>
+            <div><strong>${bn ? 'পিতার নাম:' : 'Father Name:'}</strong> ${escapeHtml(c.fatherName)}</div>
+            <div><strong>${bn ? 'বিভাগ ও শ্রেণি:' : 'Department & Class:'}</strong> ${escapeHtml(bn ? (DEPT_BN[c.department] || c.department) : c.department)} · ${escapeHtml(c.className)}</div>
+            <div><strong>${bn ? 'রোল নম্বর:' : 'Roll Number:'}</strong> <span class="tabular-nums">${escapeHtml(c.rollNumber)}</span></div>
+            <div><strong>${bn ? 'পরীক্ষা কেন্দ্র:' : 'Center:'}</strong> ${escapeHtml(bn ? (c.centerNameBn || state.site.nameBn) : (c.centerNameEn || state.site.nameEn))}</div>
+            <div><strong>${bn ? 'কক্ষ ও আসন:' : 'Room & Seat:'}</strong> <span class="tabular-nums">${escapeHtml(c.roomNumber || '-')} / ${escapeHtml(c.seatNumber || '-')}</span></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAcademicLists() {
+      const bn = state.lang === 'bn';
+      renderResultsOutput(state.results);
+      renderAdmitOutput(state.admitCards);
+
+      document.getElementById('seatplans-list').innerHTML = state.seatPlans.length
+        ? `<div class="table-wrap"><table><thead><tr><th>${bn ? 'কক্ষ' : 'Room'}</th><th>${bn ? 'বিভাগ' : 'Dept'}</th><th>${bn ? 'রোল সীমা' : 'Roll Range'}</th></tr></thead><tbody>${state.seatPlans.map((s) => `<tr><td class="tabular-nums">${escapeHtml(s.roomNumber)}</td><td>${escapeHtml(bn ? (DEPT_BN[s.department] || s.department) : s.department)}</td><td class="tabular-nums">${escapeHtml(s.rollFrom)} - ${escapeHtml(s.rollTo)}</td></tr>`).join('')}</tbody></table></div>`
+        : `<div style="color:var(--ink-muted);">${bn ? 'তথ্য নেই।' : 'No seat plans.'}</div>`;
+
+      document.getElementById('classtests-list').innerHTML = state.classTests.length
+        ? `<div class="table-wrap"><table><thead><tr><th>${bn ? 'বিষয়' : 'Subject'}</th><th>${bn ? 'শিক্ষার্থী' : 'Student'}</th><th>${bn ? 'নম্বর' : 'Score'}</th></tr></thead><tbody>${state.classTests.map((t) => `<tr><td>${escapeHtml(t.subjectBn)}</td><td>${escapeHtml(t.studentNameBn)} (${escapeHtml(t.rollNumber)})</td><td class="tabular-nums">${t.marksObtained}/${t.maxMarks}</td></tr>`).join('')}</tbody></table></div>`
+        : `<div style="color:var(--ink-muted);">${bn ? 'তথ্য নেই।' : 'No class tests.'}</div>`;
+
+      document.getElementById('resources-list').innerHTML = state.resources.length
+        ? state.resources.map((r) => `<div><div class="meta-line"><span>${escapeHtml(r.resourceType)}</span><span aria-hidden="true">·</span><span>${escapeHtml(bn ? (DEPT_BN[r.department] || r.department) : r.department)}</span><span aria-hidden="true">·</span><span>${escapeHtml(r.dateOrSession)}</span></div><div style="font-weight:700; margin-top:4px;">${escapeHtml(bn ? r.titleBn : (r.titleEn || r.titleBn))}</div><div style="font-size:0.9rem; color:var(--ink-secondary);">${escapeHtml(bn ? (r.descriptionBn || '') : (r.descriptionEn || ''))}</div></div>`).join('')
+        : `<div style="color:var(--ink-muted);">${bn ? 'তথ্য নেই।' : 'No resources.'}</div>`;
+
+      document.getElementById('library-list').innerHTML = state.libraryBooks.length
+        ? `<div class="table-wrap"><table><thead><tr><th>${bn ? 'বইয়ের নাম' : 'Book Title'}</th><th>${bn ? 'লেখক' : 'Author'}</th><th>${bn ? 'বিষয়' : 'Category'}</th><th>${bn ? 'শেলফ' : 'Shelf'}</th><th>${bn ? 'সংখ্যা' : 'Copies'}</th></tr></thead><tbody>${state.libraryBooks.map((b) => `<tr><td><strong>${escapeHtml(bn ? b.titleBn : (b.titleEn || b.titleBn))}</strong></td><td>${escapeHtml(bn ? b.authorBn : (b.authorEn || b.authorBn))}</td><td>${escapeHtml(b.category)}</td><td class="tabular-nums">${escapeHtml(b.shelfCode)}</td><td class="tabular-nums">${b.availableCopies}/${b.totalCopies}</td></tr>`).join('')}</tbody></table></div>`
+        : `<div style="color:var(--ink-muted);">${bn ? 'লাইব্রেরি ক্যাটালগ খালি।' : 'Library catalog is empty.'}</div>`;
+    }
+
+    function compressPhotoToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Image read failed'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            const maxW = 300;
+            const maxH = 350;
+            let w = img.width;
+            let h = img.height;
+            const ratio = Math.min(maxW / w, maxH / h, 1);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            let q = 0.78;
+            let dataUrl = canvas.toDataURL('image/jpeg', q);
+            while (dataUrl.length > 74000 && q > 0.35) {
+              q -= 0.1;
+              dataUrl = canvas.toDataURL('image/jpeg', q);
+            }
+            if (dataUrl.length > 78000) {
+              reject(new Error('ছবির সাইজ বেশি বড়। অনুগ্রহ করে ছোট ছবি নির্বাচন করুন।'));
+              return;
+            }
+            resolve(dataUrl);
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadAllPublicData() {
+      const db = state.db;
+      const safeGet = async (ref, path) => {
+        try { return await getDoc(ref); }
+        catch (e) { handleFirestoreError(e, 'get', path); return null; }
+      };
+      const safeList = async (q, path) => {
+        try { const snap = await getDocs(q); return snap.docs.map((d) => ({ id: d.id, ...d.data() })); }
+        catch (e) { handleFirestoreError(e, 'list', path); return []; }
+      };
+
+      const [siteSnap, feeSnap, formSnap] = await Promise.all([
+        safeGet(doc(db, 'siteSettings', 'main'), 'siteSettings/main'),
+        safeGet(doc(db, 'feeConfigs', 'main'), 'feeConfigs/main'),
+        safeGet(doc(db, 'formConfigs', 'admission'), 'formConfigs/admission')
+      ]);
+
+      if (siteSnap?.exists()) state.site = { ...DEFAULT_SITE, ...siteSnap.data() };
+      if (feeSnap?.exists()) state.feeConfig = { ...DEFAULT_FEE_CONFIG, ...feeSnap.data() };
+      if (formSnap?.exists()) state.formConfig = { ...DEFAULT_FORM_CONFIG, ...formSnap.data() };
+
+      const [notices, routines, teachers, gallery, results, admitCards, seatPlans, classTests, resources, libraryBooks, events] = await Promise.all([
+        safeList(query(collection(db, 'notices'), orderBy('dateStr', 'desc')), 'notices'),
+        safeList(collection(db, 'routines'), 'routines'),
+        safeList(query(collection(db, 'teachers'), orderBy('displayOrder', 'asc')), 'teachers'),
+        safeList(collection(db, 'gallery'), 'gallery'),
+        safeList(query(collection(db, 'results'), where('isPublished', '==', true)), 'results'),
+        safeList(query(collection(db, 'admitCards'), where('isIssued', '==', true)), 'admitCards'),
+        safeList(collection(db, 'examSeatPlans'), 'examSeatPlans'),
+        safeList(collection(db, 'classTests'), 'classTests'),
+        safeList(collection(db, 'academicResources'), 'academicResources'),
+        safeList(collection(db, 'libraryBooks'), 'libraryBooks'),
+        safeList(collection(db, 'madrasahEvents'), 'madrasahEvents')
+      ]);
+
+      state.notices = notices;
+      state.routines = routines;
+      state.teachers = teachers;
+      state.gallery = gallery;
+      state.results = results;
+      state.admitCards = admitCards;
+      state.seatPlans = seatPlans;
+      state.classTests = classTests;
+      state.resources = resources;
+      state.libraryBooks = libraryBooks;
+      state.events = events;
+
+      renderSiteSettings();
+      renderFeeConfigUI();
+      renderAdmissionForm();
+      renderHomeNotices();
+      renderNotices();
+      renderRoutines();
+      renderTeachers();
+      renderGallery();
+      renderEvents();
+      renderAcademicLists();
+    }
+
+    function wireEvents() {
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.jump));
+      });
+      document.getElementById('header-primary-cta').addEventListener('click', () => switchTab('fees'));
+
+      document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+        const drawer = document.getElementById('mobile-drawer');
+        const open = drawer.classList.toggle('open');
+        document.getElementById('mobile-menu-toggle').setAttribute('aria-expanded', String(open));
+      });
+
+      document.getElementById('lang-bn').addEventListener('click', () => setLanguage('bn'));
+      document.getElementById('lang-en').addEventListener('click', () => setLanguage('en'));
+
+      document.getElementById('pay-dept').addEventListener('change', () => renderFeeConfigUI());
+
+      // Fee payment submit (atomic writeBatch to paymentSubmissions + paymentStatuses)
+      document.getElementById('fee-payment-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submit-fee-btn');
+        btn.disabled = true;
+        try {
+          const trackingCode = randomTracking('PAY');
+          const dept = document.getElementById('pay-dept').value;
+          const studentRoll = document.getElementById('pay-roll').value.trim();
+          const studentNameBn = document.getElementById('pay-name').value.trim();
+          const monthYear = document.getElementById('pay-period-label').value.trim();
+          const amount = Number(document.getElementById('pay-amount').value);
+          const method = document.getElementById('pay-method').value;
+          const senderPhone = document.getElementById('pay-sender-phone').value.trim();
+          const trxId = document.getElementById('pay-trx-id').value.trim();
+          const billingCycle = state.selectedCycle;
+          const monthsCovered = CYCLE_META[billingCycle]?.months || 1;
+
+          const batch = writeBatch(state.db);
+          batch.set(doc(state.db, 'paymentSubmissions', trackingCode), {
+            trackingCode,
+            studentRoll,
+            studentNameBn,
+            department: dept,
+            monthYear,
+            billingCycle,
+            monthsCovered,
+            amount,
+            method,
+            senderPhone,
+            trxId,
+            status: 'pending',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          batch.set(doc(state.db, 'paymentStatuses', trackingCode), {
+            trackingCode,
+            studentRoll,
+            monthYear,
+            billingCycle,
+            monthsCovered,
+            amount,
+            status: 'pending',
+            updatedAt: serverTimestamp()
+          });
+          await batch.commit();
+
+          document.getElementById('fee-receipt-output').innerHTML = `
+            <div class="notice-box success">
+              <div style="font-weight:700; font-size:1.05rem;">বেতন জমা সফলভাবে গৃহীত হয়েছে!</div>
+              <div style="margin-top:6px;">ট্র্যাকিং কোড: <strong class="tabular-nums">${escapeHtml(trackingCode)}</strong></div>
+              <div>শিক্ষার্থী: ${escapeHtml(studentNameBn)} (রোল: ${escapeHtml(studentRoll)})</div>
+              <div>মেয়াদ: ${escapeHtml(monthYear)} · পরিমাণ: <strong class="tabular-nums">৳${amount}</strong> · TrxID: <span class="tabular-nums">${escapeHtml(trxId)}</span></div>
+              <button type="button" class="btn btn-secondary btn-sm no-print" style="margin-top:10px;" onclick="window.print()">রসিদ প্রিন্ট করুন</button>
+            </div>
+          `;
+          e.target.reset();
+          renderFeeConfigUI();
+          showToast(`বেতন জমা সম্পন্ন! কোড: ${trackingCode}`);
+        } catch (err) {
+          handleFirestoreError(err, 'write', 'paymentSubmissions');
+          showToast('বেতন জমা দেওয়া যায়নি। তথ্য যাচাই করে পুনরায় চেষ্টা করুন।', true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Track payment status
+      document.getElementById('track-pay-btn').addEventListener('click', async () => {
+        const code = document.getElementById('track-pay-code').value.trim().toUpperCase();
+        const out = document.getElementById('track-pay-result');
+        if (!/^PAY-[0-9]{4}-[0-9]{4}$/.test(code)) {
+          out.innerHTML = '<div class="notice-box error">সঠিক কোড লিখুন (যেমন: PAY-2026-1001)</div>';
+          return;
+        }
+        try {
+          const snap = await getDoc(doc(state.db, 'paymentStatuses', code));
+          if (!snap.exists()) {
+            out.innerHTML = '<div class="notice-box">এই কোডে কোনো পেমেন্ট পাওয়া যায়নি।</div>';
+            return;
+          }
+          const d = snap.data();
+          const stBn = d.status === 'verified' ? 'যাচাইকৃত (অনুমোদিত)' : d.status === 'rejected' ? 'বাতিলকৃত' : 'যাচাইয়ের অপেক্ষায়';
+          out.innerHTML = `<div class="notice-box ${d.status === 'verified' ? 'success' : d.status === 'rejected' ? 'error' : 'bronze'}"><strong>${escapeHtml(d.trackingCode)}</strong> · রোল: ${escapeHtml(d.studentRoll)} · ${escapeHtml(d.monthYear)} · <span class="tabular-nums">৳${d.amount}</span> · অবস্থা: <strong>${stBn}</strong></div>`;
+        } catch (err) {
+          handleFirestoreError(err, 'get', `paymentStatuses/${code}`);
+          out.innerHTML = '<div class="notice-box error">তথ্য লোড করা যায়নি।</div>';
+        }
+      });
+
+      // Student summary lookup
+      document.getElementById('lookup-student-btn').addEventListener('click', async () => {
+        const roll = document.getElementById('lookup-student-roll').value.trim();
+        const out = document.getElementById('lookup-student-result');
+        if (!roll) return;
+        try {
+          const snap = await getDocs(query(collection(state.db, 'studentSummaries'), where('rollNumber', '==', roll)));
+          if (snap.empty) {
+            out.innerHTML = '<div class="notice-box">এই রোলের কোনো তথ্য পাওয়া যায়নি।</div>';
+            return;
+          }
+          const s = snap.docs[0].data();
+          out.innerHTML = `<div class="notice-box ${s.feeStatus === 'paid' ? 'success' : 'bronze'}"><strong>${escapeHtml(s.studentNameBn)}</strong> (${escapeHtml(DEPT_BN[s.department] || s.department)} - ${escapeHtml(s.className)}) · বেতন অবস্থা: <strong>${s.feeStatus === 'paid' ? 'পরিশোধিত' : 'বকেয়া রয়েছে'}</strong> ${s.lastPaidMonth ? `· সর্বশেষ: ${escapeHtml(s.lastPaidMonth)}` : ''}</div>`;
+        } catch (err) {
+          handleFirestoreError(err, 'list', 'studentSummaries');
+          out.innerHTML = '<div class="notice-box error">তথ্য পাওয়া যায়নি।</div>';
+        }
+      });
+
+      // Photo input compression
+      document.getElementById('adm-photo-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressPhotoToDataUrl(file);
+          state.photoDataUrl = dataUrl;
+          const prev = document.getElementById('adm-photo-preview');
+          prev.src = dataUrl;
+          prev.style.display = 'block';
+        } catch (err) {
+          showToast(err.message || 'ছবি প্রসেস করা যায়নি।', true);
+        }
+      });
+
+      // Admission submit
+      document.getElementById('admission-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const cfg = state.formConfig;
+        if (cfg.requirePhoto && cfg.photoRequired && !state.photoDataUrl) {
+          showToast('অনুগ্রহ করে শিক্ষার্থীর ছবি আপলোড করুন।', true);
+          return;
+        }
+        const btn = document.getElementById('submit-adm-btn');
+        btn.disabled = true;
+        try {
+          const trackingCode = randomTracking('ADM');
+          const core = {
+            studentNameBn: '',
+            studentNameEn: '',
+            fatherName: '',
+            motherName: '',
+            guardianName: '',
+            guardianPhone: '',
+            dateOfBirth: '',
+            address: '',
+            department: 'Alim',
+            previousSchool: ''
+          };
+          const extraFields = [];
+          (cfg.fields || []).filter((f) => f.visible !== false).forEach((f) => {
+            const el = document.querySelector(`[data-field-key="${f.key}"]`);
+            const val = el ? String(el.value || '').trim() : '';
+            if (f.key in core) {
+              core[f.key] = val;
+            } else if (val) {
+              extraFields.push({ key: f.key, labelBn: f.labelBn, value: val });
+            }
+          });
+
+          const payload = {
+            trackingCode,
+            studentNameBn: core.studentNameBn || 'শিক্ষার্থী',
+            guardianPhone: core.guardianPhone || '01700000000',
+            department: core.department || 'Alim',
+            status: 'pending',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          };
+          if (core.studentNameEn) payload.studentNameEn = core.studentNameEn;
+          if (core.fatherName) payload.fatherName = core.fatherName;
+          if (core.motherName) payload.motherName = core.motherName;
+          if (core.guardianName) payload.guardianName = core.guardianName;
+          if (core.dateOfBirth) payload.dateOfBirth = core.dateOfBirth;
+          if (core.address) payload.address = core.address;
+          if (core.previousSchool) payload.previousSchool = core.previousSchool;
+          if (state.photoDataUrl) payload.photoDataUrl = state.photoDataUrl;
+          if (extraFields.length) payload.extraFields = extraFields;
+
+          const batch = writeBatch(state.db);
+          batch.set(doc(state.db, 'admissions', trackingCode), payload);
+          batch.set(doc(state.db, 'admissionStatuses', trackingCode), {
+            trackingCode,
+            studentDisplayName: payload.studentNameBn,
+            department: payload.department,
+            status: 'pending',
+            updatedAt: serverTimestamp()
+          });
+          await batch.commit();
+
+          document.getElementById('adm-success-box').innerHTML = `
+            <div class="notice-box success">
+              <strong>ভর্তি আবেদন জমা হয়েছে!</strong><br />
+              ট্র্যাকিং কোড: <strong class="tabular-nums">${escapeHtml(trackingCode)}</strong> — কোডটি সংরক্ষণ করুন।
+            </div>
+          `;
+          e.target.reset();
+          state.photoDataUrl = '';
+          document.getElementById('adm-photo-preview').style.display = 'none';
+          showToast(`ভর্তি আবেদন সফল! কোড: ${trackingCode}`);
+        } catch (err) {
+          handleFirestoreError(err, 'write', 'admissions');
+          showToast('ভর্তি আবেদন জমা দেওয়া যায়নি।', true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Track Admission
+      document.getElementById('track-adm-btn').addEventListener('click', async () => {
+        const code = document.getElementById('track-adm-code').value.trim().toUpperCase();
+        const out = document.getElementById('track-adm-result');
+        if (!/^ADM-[0-9]{4}-[0-9]{4}$/.test(code)) {
+          out.innerHTML = '<div class="notice-box error">সঠিক ভর্তি কোড লিখুন (যেমন: ADM-2026-1001)</div>';
+          return;
+        }
+        try {
+          const snap = await getDoc(doc(state.db, 'admissionStatuses', code));
+          if (!snap.exists()) {
+            out.innerHTML = '<div class="notice-box">এই কোডে কোনো আবেদন পাওয়া যায়নি।</div>';
+            return;
+          }
+          const d = snap.data();
+          const stBn = d.status === 'approved' ? 'অনুমোদিত (ভর্তি গৃহীত)' : d.status === 'rejected' ? 'বাতিলকৃত' : 'যাচাইয়ের অপেক্ষায়';
+          out.innerHTML = `<div class="notice-box ${d.status === 'approved' ? 'success' : d.status === 'rejected' ? 'error' : 'bronze'}"><strong>${escapeHtml(d.studentDisplayName)}</strong> (${escapeHtml(DEPT_BN[d.department] || d.department)}) · অবস্থা: <strong>${stBn}</strong></div>`;
+        } catch (err) {
+          handleFirestoreError(err, 'get', `admissionStatuses/${code}`);
+          out.innerHTML = '<div class="notice-box error">তথ্য যাচাই করা যায়নি।</div>';
+        }
+      });
+
+      // Academic Subtabs
+      document.querySelectorAll('#academic-subtabs [data-sub]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#academic-subtabs .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          document.querySelectorAll('.subview').forEach((v) => { v.style.display = 'none'; });
+          document.getElementById(`sub-${btn.dataset.sub}`).style.display = 'block';
+        });
+      });
+
+      document.getElementById('search-results-btn').addEventListener('click', () => {
+        const dept = document.getElementById('res-search-dept').value;
+        const roll = document.getElementById('res-search-roll').value.trim().toLowerCase();
+        const filtered = state.results.filter((r) =>
+          (dept === 'ALL' || r.department === dept) &&
+          (!roll || String(r.rollNumber).toLowerCase().includes(roll))
+        );
+        renderResultsOutput(filtered);
+      });
+
+      document.getElementById('search-admit-btn').addEventListener('click', () => {
+        const dept = document.getElementById('admit-search-dept').value;
+        const roll = document.getElementById('admit-search-roll').value.trim().toLowerCase();
+        const filtered = state.admitCards.filter((c) =>
+          (dept === 'ALL' || c.department === dept) &&
+          (!roll || String(c.rollNumber).toLowerCase().includes(roll))
+        );
+        renderAdmitOutput(filtered);
+      });
+
+      // Notice & Routine Filters
+      document.querySelectorAll('#notice-cat-filters [data-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#notice-cat-filters .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.noticeFilter = btn.dataset.cat;
+          renderNotices();
+        });
+      });
+
+      document.querySelectorAll('#routine-dept-filters [data-dept]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#routine-dept-filters .filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.routineDept = btn.dataset.dept;
+          renderRoutines();
+        });
+      });
+
+      // Event registration modal
+      document.getElementById('close-event-modal').addEventListener('click', () => {
+        document.getElementById('event-modal').style.display = 'none';
+      });
+      document.getElementById('event-reg-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await addDoc(collection(state.db, 'eventRegistrations'), {
+            eventId: document.getElementById('ev-id').value,
+            eventTitleBn: document.getElementById('ev-title').value,
+            participantName: document.getElementById('ev-name').value.trim(),
+            phone: document.getElementById('ev-phone').value.trim(),
+            departmentOrAddress: document.getElementById('ev-dept').value.trim(),
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          document.getElementById('event-modal').style.display = 'none';
+          e.target.reset();
+          showToast('ইভেন্ট নিবন্ধন সম্পন্ন হয়েছে।');
+        } catch (err) {
+          handleFirestoreError(err, 'create', 'eventRegistrations');
+          showToast('নিবন্ধন ব্যর্থ হয়েছে।', true);
+        }
+      });
+
+      // Donation submit
+      document.getElementById('donation-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const trackingCode = randomTracking('DON');
+          const donorName = document.getElementById('don-name').value.trim();
+          const donorPhone = document.getElementById('don-phone').value.trim();
+          const fundType = document.getElementById('don-fund').value;
+          const amount = Number(document.getElementById('don-amount').value);
+          const method = document.getElementById('don-method').value;
+          const trxId = document.getElementById('don-trx').value.trim();
+
+          const batch = writeBatch(state.db);
+          batch.set(doc(state.db, 'publicDonations', trackingCode), {
+            trackingCode, donorName, donorPhone, fundType, amount, method, trxId,
+            status: 'pending', createdAt: serverTimestamp(), updatedAt: serverTimestamp()
+          });
+          batch.set(doc(state.db, 'donationStatuses', trackingCode), {
+            trackingCode, donorName, fundType, amount, status: 'pending', updatedAt: serverTimestamp()
+          });
+          await batch.commit();
+
+          document.getElementById('donation-receipt-box').innerHTML = `<div class="notice-box success">জাজাকাল্লাহু খাইরান! অনুদান ট্র্যাকিং কোড: <strong class="tabular-nums">${escapeHtml(trackingCode)}</strong></div>`;
+          e.target.reset();
+          showToast(`দান নিবন্ধন সম্পন্ন: ${trackingCode}`);
+        } catch (err) {
+          handleFirestoreError(err, 'create', 'publicDonations');
+          showToast('দান জমা দেওয়া যায়নি।', true);
+        }
+      });
+
+      // Contact submit
+      document.getElementById('contact-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await addDoc(collection(state.db, 'contactMessages'), {
+            senderName: document.getElementById('cnt-name').value.trim(),
+            senderPhone: document.getElementById('cnt-phone').value.trim(),
+            subject: document.getElementById('cnt-subject').value.trim(),
+            message: document.getElementById('cnt-message').value.trim(),
+            status: 'unread',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          });
+          document.getElementById('contact-success-box').innerHTML = '<div class="notice-box success">আপনার বার্তা মাদ্রাসা অফিসে পাঠানো হয়েছে।</div>';
+          e.target.reset();
+          showToast('বার্তা পাঠানো হয়েছে।');
+        } catch (err) {
+          handleFirestoreError(err, 'create', 'contactMessages');
+          showToast('বার্তা পাঠানো যায়নি।', true);
+        }
+      });
+    }
+
+    async function bootstrap() {
+      wireEvents();
+      try {
+        const res = await fetch('/api/firebase-config');
+        const cfg = await res.json();
+        const app = initializeApp(cfg);
+        state.auth = getAuth(app);
+        state.db = cfg.firestoreDatabaseId && cfg.firestoreDatabaseId !== '(default)'
+          ? getFirestore(app, cfg.firestoreDatabaseId)
+          : getFirestore(app);
+
+        try {
+          await getDocFromServer(doc(state.db, 'test', 'connection'));
+        } catch (err) {
+          if (err?.message?.includes('offline')) {
+            console.warn('Firestore offline check warning:', err.message);
+          }
+        }
+        await loadAllPublicData();
+      } catch (err) {
+        console.error('Initialization failed:', err);
+        renderSiteSettings();
+        renderFeeConfigUI();
+        renderAdmissionForm();
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
